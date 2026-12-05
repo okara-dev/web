@@ -1,22 +1,17 @@
 /* ============================================================
-   RESET & VARS
+   CAKE – SWEET CELEBRATION THEME
    ============================================================ */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-    --bg: #fdf7ff;
-    --bg-2: #ffffff;
+    --bg: #fff9fb;
     --card: #ffffff;
-    --border: #f0e6ff;
-    --border-strong: #e4d4ff;
+    --border: #fce7f3;
+    --border-strong: #fbcfe8;
 
     --text: #2d1b3d;
-    --text-dim: #7a6a8a;
+    --text-dim: #8e7c9d;
 
     --pink: #f472b6;
     --pink-dark: #db2777;
@@ -25,16 +20,16 @@
     --yellow: #fbbf24;
     --mint: #6ee7b7;
 
-    --grad: linear-gradient(135deg, #f472b6 0%, #a78bfa 100%);
-    --shadow: 0 4px 16px rgba(167, 139, 250, 0.08);
-    --shadow-lg: 0 20px 50px rgba(167, 139, 250, 0.18);
+    --grad: linear-gradient(135deg, #f472b6 0%, #a78bfa 50%, #6ee7b7 100%);
+    
+    --shadow-sm: 0 2px 8px rgba(244, 114, 182, 0.06);
+    --shadow: 0 4px 20px rgba(244, 114, 182, 0.1);
+    --shadow-lg: 0 20px 50px rgba(167, 139, 250, 0.2);
 
-    --radius: 18px;
-    --radius-sm: 12px;
-    --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --radius: 24px;
+    --radius-sm: 16px;
+    --font: 'Inter', system-ui, -apple-system, sans-serif;
 }
-
-html, body { min-height: 100%; }
 
 body {
     font-family: var(--font);
@@ -46,30 +41,59 @@ body {
     overflow-x: hidden;
 }
 
-body::before {
-    content: "";
+/* ============================================================
+   PARTY HINTERGRUND (Konfetti & Bubbles)
+   ============================================================ */
+
+.bg-confetti {
     position: fixed;
-    top: -200px;
-    right: -200px;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(244, 114, 182, 0.15), transparent 70%);
-    pointer-events: none;
+    inset: 0;
     z-index: 0;
-    filter: blur(60px);
+    pointer-events: none;
+    opacity: 0.6;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(244, 114, 182, 0.4) 2px, transparent 2px),
+        radial-gradient(circle at 80% 40%, rgba(251, 191, 36, 0.4) 3px, transparent 3px),
+        radial-gradient(circle at 40% 80%, rgba(110, 231, 183, 0.4) 2px, transparent 2px),
+        radial-gradient(circle at 90% 10%, rgba(167, 139, 250, 0.4) 3px, transparent 3px),
+        radial-gradient(circle at 50% 50%, rgba(244, 114, 182, 0.3) 1.5px, transparent 1.5px);
+    background-size: 120px 120px, 150px 150px, 100px 100px, 180px 180px, 80px 80px;
+    animation: confetti-fall 20s linear infinite;
 }
 
-body::after {
-    content: "";
+@keyframes confetti-fall {
+    0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+    100% { background-position: 0 300px, 0 400px, 0 200px, 0 500px, 0 250px; }
+}
+
+.bg-bubbles {
     position: fixed;
-    bottom: -200px;
-    left: -200px;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(167, 139, 250, 0.12), transparent 70%);
-    pointer-events: none;
+    inset: 0;
     z-index: 0;
-    filter: blur(60px);
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -100px;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(244, 114, 182, 0.1));
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(244, 114, 182, 0.1);
+    animation: float-up 15s ease-in infinite;
+}
+
+.bubble:nth-child(1) { width: 40px; height: 40px; left: 10%; animation-duration: 12s; animation-delay: 0s; }
+.bubble:nth-child(2) { width: 60px; height: 60px; left: 20%; animation-duration: 18s; animation-delay: 2s; }
+.bubble:nth-child(3) { width: 30px; height: 30px; left: 35%; animation-duration: 14s; animation-delay: 4s; }
+.bubble:nth-child(4) { width: 50px; height: 50px; left: 50%; animation-duration: 16s; animation-delay: 1s; }
+.bubble:nth-child(5) { width: 80px; height: 80px; left: 65%; animation-duration: 22s; animation-delay: 5s; }
+.bubble:nth-child(6) { width: 45px; height: 45px; left: 80%; animation-duration: 15s; animation-delay: 3s; }
+
+@keyframes float-up {
+    0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    100% { transform: translateY(-120vh) scale(1.2) rotate(360deg); opacity: 0; }
 }
 
 /* ============================================================
@@ -79,44 +103,57 @@ body::after {
 .app-header {
     position: relative;
     z-index: 1;
-    padding: 40px 24px 16px;
+    padding: 60px 24px 20px;
     text-align: center;
-}
-
-.header-inner {
-    max-width: 1200px;
-    margin: 0 auto;
 }
 
 .logo {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    margin-bottom: 6px;
+    gap: 14px;
+    margin-bottom: 8px;
 }
 
 .logo svg {
-    filter: drop-shadow(0 4px 12px rgba(244, 114, 182, 0.35));
+    filter: drop-shadow(0 6px 16px rgba(244, 114, 182, 0.4));
+    animation: cake-bounce 3s ease-in-out infinite;
+}
+
+@keyframes cake-bounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-4px) rotate(2deg); }
 }
 
 .logo h1 {
-    font-size: 2.4rem;
-    font-weight: 800;
-    letter-spacing: -1px;
+    font-size: 2.6rem;
+    font-weight: 900;
+    letter-spacing: -1.5px;
     background: var(--grad);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 12px rgba(244, 114, 182, 0.2));
+}
+
+.sparkle {
+    transform-origin: center;
+    animation: twinkle 2.5s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.1); }
 }
 
 .tagline {
     color: var(--text-dim);
-    font-size: 0.95rem;
+    font-size: 1rem;
+    font-weight: 500;
 }
 
 /* ============================================================
-   APP LAYOUT
+   APP LAYOUT & CARDS
    ============================================================ */
 
 .app {
@@ -125,29 +162,20 @@ body::after {
     max-width: 1200px;
     margin: 0 auto;
     padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
 }
 
 .card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 24px 28px;
+    padding: 32px;
     box-shadow: var(--shadow);
-    transition: box-shadow 0.3s;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
 }
 
 .card:hover {
     box-shadow: var(--shadow-lg);
-}
-
-.card h2 {
-    font-size: 1.15rem;
-    margin-bottom: 18px;
-    color: var(--text);
-    font-weight: 700;
 }
 
 .card-header {
@@ -155,73 +183,21 @@ body::after {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 18px;
-}
-
-.card-header h2 {
-    margin-bottom: 0;
-}
-
-/* ============================================================
-   FORMULAR
-   ============================================================ */
-
-.birthday-form {
-    display: flex;
-    flex-direction: column;
     gap: 16px;
+    margin-bottom: 20px;
 }
 
-.form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-}
-
-.form-group {
+.card h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
     display: flex;
-    flex-direction: column;
-    gap: 6px;
+    align-items: center;
+    gap: 10px;
 }
 
-.form-group label {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--text-dim);
-    letter-spacing: 0.3px;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 12px 16px;
-    background: var(--bg);
-    border: 2px solid var(--border);
-    border-radius: var(--radius-sm);
-    color: var(--text);
-    font-size: 0.95rem;
-    font-family: inherit;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border-color: var(--purple);
-    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-    color: #b8aac8;
-}
-
-.form-group textarea {
-    resize: vertical;
-    line-height: 1.6;
+.h2-icon {
+    font-size: 1.4em;
 }
 
 /* ============================================================
@@ -229,15 +205,13 @@ body::after {
    ============================================================ */
 
 .btn {
-    padding: 12px 24px;
+    padding: 14px 28px;
     border: none;
     border-radius: var(--radius-sm);
-    font-size: 0.95rem;
-    font-weight: 700;
-    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
     cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    letter-spacing: 0.3px;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -247,12 +221,16 @@ body::after {
 .btn-primary {
     background: var(--grad);
     color: #fff;
-    box-shadow: 0 6px 20px rgba(244, 114, 182, 0.3);
+    box-shadow: 0 6px 20px rgba(244, 114, 182, 0.35);
 }
 
 .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 30px rgba(167, 139, 250, 0.45);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(244, 114, 182, 0.5);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px) scale(0.98);
 }
 
 .btn-secondary {
@@ -266,35 +244,63 @@ body::after {
     background: rgba(167, 139, 250, 0.06);
 }
 
+.btn-open-add {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+}
+
 /* ============================================================
-   LEGENDE
+   FORMULAR (im Modal)
    ============================================================ */
 
-.legend {
+.birthday-form {
     display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    font-size: 0.78rem;
+    flex-direction: column;
+    gap: 20px;
 }
 
-.legend-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.82rem;
+    font-weight: 800;
     color: var(--text-dim);
-    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
-.legend-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 16px 18px;
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.2s ease;
 }
 
-.legend-dot.familie { background: #f472b6; }
-.legend-dot.freunde { background: #a78bfa; }
-.legend-dot.arbeit { background: #6ee7b7; }
-.legend-dot.sonstiges { background: #fbbf24; }
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--pink);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.1);
+}
 
 /* ============================================================
    KALENDER
@@ -302,38 +308,45 @@ body::after {
 
 .calendar {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
 }
 
 .month {
     background: var(--bg);
     border-radius: var(--radius-sm);
-    padding: 16px;
+    padding: 20px;
     border: 1px solid var(--border);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.month:hover {
+    background: #fff;
+    transform: translateY(-2px);
 }
 
 .month-title {
-    font-size: 0.95rem;
-    font-weight: 700;
-    margin-bottom: 12px;
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 16px;
     text-align: center;
     color: var(--purple-dark);
-    letter-spacing: 0.3px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
 }
 
 .month-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 3px;
+    gap: 4px;
 }
 
 .day-label {
     text-align: center;
-    font-size: 0.65rem;
+    font-size: 0.68rem;
     color: var(--text-dim);
-    font-weight: 700;
-    padding: 3px 0;
+    font-weight: 800;
+    padding: 4px 0;
     text-transform: uppercase;
 }
 
@@ -342,74 +355,72 @@ body::after {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.75rem;
-    border-radius: 6px;
+    font-size: 0.8rem;
+    border-radius: 10px;
     position: relative;
     color: var(--text-dim);
-    transition: all 0.15s;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-weight: 500;
 }
 
-.day.empty {
-    visibility: hidden;
-}
+.day.empty { visibility: hidden; }
 
 .day.today {
     background: var(--grad);
     color: #fff;
-    font-weight: 800;
-    box-shadow: 0 0 0 2px rgba(244, 114, 182, 0.3);
+    font-weight: 900;
+    box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.2);
+    animation: pulse-today 2s ease-in-out infinite;
+}
+
+@keyframes pulse-today {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.2); }
+    50% { box-shadow: 0 0 0 8px rgba(244, 114, 182, 0.1); }
 }
 
 .day.has-birthday {
     cursor: pointer;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--text);
-    background: rgba(244, 114, 182, 0.1);
-    border: 1px solid rgba(244, 114, 182, 0.25);
+    background: rgba(244, 114, 182, 0.15);
+    border: 2px solid var(--pink);
 }
 
 .day.has-birthday:hover {
-    transform: scale(1.15);
+    transform: scale(1.2) rotate(-3deg);
     z-index: 2;
-    box-shadow: 0 4px 12px rgba(244, 114, 182, 0.3);
+    box-shadow: 0 8px 16px rgba(244, 114, 182, 0.3);
 }
 
 .day.today.has-birthday {
     background: var(--grad);
     color: #fff;
     border: none;
-    animation: pulse-today 1.8s ease-in-out infinite;
 }
 
-@keyframes pulse-today {
-    0%, 100% { box-shadow: 0 0 0 2px rgba(244, 114, 182, 0.3); }
-    50%      { box-shadow: 0 0 0 6px rgba(244, 114, 182, 0.15); }
-}
+.day.has-birthday.gruppe-familie { border-color: var(--pink); background: rgba(244, 114, 182, 0.15); }
+.day.has-birthday.gruppe-freunde { border-color: var(--purple); background: rgba(167, 139, 250, 0.15); }
+.day.has-birthday.gruppe-arbeit { border-color: var(--mint); background: rgba(110, 231, 183, 0.15); }
+.day.has-birthday.gruppe-sonstiges { border-color: var(--yellow); background: rgba(251, 191, 36, 0.15); }
 
-.day.has-birthday.gruppe-familie { border-color: #f472b6; }
-.day.has-birthday.gruppe-freunde { border-color: #a78bfa; }
-.day.has-birthday.gruppe-arbeit { border-color: #6ee7b7; }
-.day.has-birthday.gruppe-sonstiges { border-color: #fbbf24; }
-
+/* Tooltip */
 .day-tooltip {
     position: absolute;
-    bottom: calc(100% + 8px);
+    bottom: calc(100% + 10px);
     left: 50%;
-    transform: translateX(-50%);
+    transform: translateX(-50%) translateY(4px);
     background: var(--text);
     color: #fff;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 0.72rem;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.75rem;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 0.2s;
+    transition: all 0.2s;
     z-index: 10;
     font-weight: 600;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    max-width: 220px;
-    white-space: normal;
-    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    white-space: nowrap;
 }
 
 .day-tooltip::after {
@@ -418,23 +429,24 @@ body::after {
     top: 100%;
     left: 50%;
     transform: translateX(-50%);
-    border: 5px solid transparent;
+    border: 6px solid transparent;
     border-top-color: var(--text);
 }
 
 .day:hover .day-tooltip {
     opacity: 1;
+    transform: translateX(-50%) translateY(0);
 }
 
 /* ============================================================
-   MODAL (Generator)
+   MODALS (Allgemein)
    ============================================================ */
 
 .modal-overlay {
     position: fixed;
     inset: 0;
     background: rgba(45, 27, 61, 0.6);
-    backdrop-filter: blur(6px);
+    backdrop-filter: blur(8px);
     z-index: 1000;
     display: none;
     align-items: center;
@@ -445,73 +457,99 @@ body::after {
 
 .modal-overlay.open {
     display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 .modal {
     background: var(--card);
     border-radius: var(--radius);
-    padding: 32px;
+    padding: 40px;
     max-width: 1100px;
     width: 100%;
     position: relative;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 40px 100px rgba(45, 27, 61, 0.25);
     max-height: 90vh;
     overflow-y: auto;
+    animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Spezielles Add-Modal */
+.add-modal-content {
+    max-width: 600px;
 }
 
 .modal-close {
     position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 36px;
-    height: 36px;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
     border: none;
     background: var(--bg);
     border-radius: 50%;
     cursor: pointer;
-    font-size: 1rem;
+    font-size: 1.1rem;
     color: var(--text-dim);
     transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .modal-close:hover {
-    background: var(--border);
-    color: var(--text);
+    background: var(--pink);
+    color: #fff;
+    transform: rotate(90deg);
 }
 
 .modal-title {
-    font-size: 1.5rem;
-    margin-bottom: 4px;
-    font-weight: 800;
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
 }
 
 .modal-subtitle {
     color: var(--text-dim);
-    margin-bottom: 24px;
-    font-size: 0.95rem;
+    margin-bottom: 28px;
+    font-size: 1rem;
 }
 
 .modal-subtitle strong {
-    color: var(--purple-dark);
+    color: var(--pink-dark);
 }
+
+/* ============================================================
+   GENERATOR GRID & PREVIEW
+   ============================================================ */
 
 .generator-grid {
     display: grid;
     grid-template-columns: 1fr 1.2fr;
-    gap: 32px;
+    gap: 40px;
     align-items: start;
 }
 
 .generator-form {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
 }
 
 .generator-actions {
     display: flex;
     gap: 12px;
-    margin-top: 8px;
+    margin-top: 12px;
 }
 
 .generator-actions .btn {
@@ -521,15 +559,15 @@ body::after {
 .generator-preview {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
 }
 
 .preview-label {
     font-size: 0.78rem;
     color: var(--text-dim);
-    font-weight: 700;
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
 }
 
 #preview-frame {
@@ -538,6 +576,7 @@ body::after {
     border: 2px solid var(--border);
     border-radius: var(--radius-sm);
     background: #fff;
+    box-shadow: var(--shadow-sm);
 }
 
 /* ============================================================
@@ -548,9 +587,10 @@ body::after {
     position: relative;
     z-index: 1;
     text-align: center;
-    padding: 32px 24px;
+    padding: 40px 24px;
     color: var(--text-dim);
-    font-size: 0.82rem;
+    font-size: 0.85rem;
+    font-weight: 500;
 }
 
 /* ============================================================
@@ -558,45 +598,17 @@ body::after {
    ============================================================ */
 
 @media (max-width: 900px) {
-    .generator-grid {
-        grid-template-columns: 1fr;
-    }
-
-    #preview-frame {
-        height: 400px;
-    }
+    .generator-grid { grid-template-columns: 1fr; }
+    #preview-frame { height: 400px; }
 }
 
 @media (max-width: 600px) {
-    .app {
-        padding: 16px;
-    }
-
-    .card {
-        padding: 20px;
-    }
-
-    .form-row {
-        grid-template-columns: 1fr;
-    }
-
-    .logo h1 {
-        font-size: 1.8rem;
-    }
-
-    .calendar {
-        grid-template-columns: 1fr;
-    }
-
-    .modal {
-        padding: 24px 20px;
-    }
-
-    .generator-actions {
-        flex-direction: column;
-    }
-
-    .day {
-        font-size: 0.7rem;
-    }
+    .app { padding: 16px; }
+    .card { padding: 24px 20px; }
+    .form-row { grid-template-columns: 1fr; }
+    .logo h1 { font-size: 2rem; }
+    .calendar { grid-template-columns: 1fr; }
+    .modal { padding: 28px 20px; }
+    .generator-actions { flex-direction: column; }
+    .btn-open-add { width: 100%; justify-content: center; }
 }

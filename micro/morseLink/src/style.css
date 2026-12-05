@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Share+Tech+Mono&display=swap');
+
+:root {
+    --bg: #0a0a0a;
+    --panel: #111;
+    --text: #e0e0e0;
+    --muted: #666;
+    --green: #39ff14;
+    --green-dim: rgba(57, 255, 20, 0.2);
+    --border: #333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Fira Code', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* CRT Scanlines Effekt */
+.scanlines {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0,0,0,0.2) 50%,
+        rgba(0,0,0,0.2)
+    );
+    background-size: 100% 4px;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 600px;
+    z-index: 2;
+}
+
+header {
+    margin-bottom: 1.5rem;
+}
+
+.terminal-header {
+    background: #1a1a1a;
+    padding: 8px 12px;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    border-bottom: none;
+}
+
+.dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+}
+.dot.red { background: #ff5f56; }
+.dot.yellow { background: #ffbd2e; }
+.dot.green { background: #27c93f; }
+
+.terminal-title {
+    margin-left: auto;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+header h1 {
+    font-size: 2.8rem;
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--green);
+    text-shadow: 0 0 10px var(--green-dim);
+    letter-spacing: 2px;
+    line-height: 1.2;
+    margin-top: 10px;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.card {
+    background: var(--panel);
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 0 30px rgba(57, 255, 20, 0.05);
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--green);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+textarea {
+    width: 100%;
+    padding: 12px;
+    background: #050505;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'Fira Code', monospace;
+    font-size: 1rem;
+    resize: vertical;
+    transition: border-color 0.3s ease;
+}
+
+textarea#outputText {
+    color: var(--green);
+    font-weight: 600;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 10px var(--green-dim);
+}
+
+.button-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+}
+
+button {
+    flex: 1;
+    padding: 14px;
+    border-radius: 6px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+}
+
+.primary-btn {
+    background: var(--green);
+    color: #000;
+    border: 2px solid var(--green);
+}
+
+.primary-btn:hover {
+    background: transparent;
+    color: var(--green);
+    box-shadow: 0 0 15px var(--green-dim);
+}
+
+.secondary-btn {
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--border);
+}
+
+.secondary-btn:hover:not(:disabled) {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.secondary-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.status-msg {
+    text-align: center;
+    font-size: 0.85rem;
+    min-height: 20px;
+    color: var(--green);
+}

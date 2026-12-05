@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MorseLink | Text ↔ Morse Code</title>
+    <link rel="icon" type="image/svg+xml" href="src/assets/favicon.svg">
+    <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>MorseLink</h1>
+            <p>Übersetze Text in Morse Code und zurück.</p>
+        </header>
+
+        <main class="card">
+
+            <div class="input-group">
+                <label for="inputText">Eingabe (Text oder Morse)</label>
+                <textarea id="inputText" rows="4" placeholder="Gib hier deinen Text oder Morse-Code ein... (z.B. SOS oder ... --- ...)"></textarea>
+            </div>
+
+            <div class="button-row">
+                <button id="translateBtn" class="primary-btn">Übersetzen</button>
+                <button id="copyBtn" class="secondary-btn" disabled>Kopieren</button>
+            </div>
+
+            <div class="input-group">
+                <label for="outputText">Ergebnis</label>
+                <textarea id="outputText" rows="4" readonly placeholder="Das Ergebnis erscheint hier..."></textarea>
+            </div>
+            
+            <p id="statusMsg" class="status-msg"></p>
+        </main>
+    </div>
+    <script src="src/main.js"></script>
+</body>
+</html>

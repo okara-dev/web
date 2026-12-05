@@ -67,7 +67,7 @@ function renderCalendar() {
     const calendar = $('#calendar');
     calendar.innerHTML = '';
 
-    // Legende
+    // Legende rendern
     const legend = $('#legend');
     legend.innerHTML = `
         <span class="legend-item"><span class="legend-dot familie"></span>Familie</span>
@@ -76,13 +76,11 @@ function renderCalendar() {
         <span class="legend-item"><span class="legend-dot sonstiges"></span>Sonstiges</span>
     `;
 
-    // Immer das AKTUELLE Jahr verwenden
     const today = new Date();
     const currentYear = today.getFullYear();
     const currentMonth = today.getMonth();
     const currentDay = today.getDate();
 
-    // Jahr im Header anzeigen
     const yearEl = $('#calendar-year');
     if (yearEl) yearEl.textContent = currentYear;
 
@@ -167,6 +165,27 @@ function renderCalendar() {
 }
 
 // ============================================================
+// NEUES TAB (MODAL) FÜR DAS HINZUFÜGEN
+// ============================================================
+
+const addModal = $('#add-modal');
+
+$('#open-add-modal').addEventListener('click', () => {
+    addModal.classList.add('open');
+    $('#name').focus();
+});
+
+$('#close-add-modal').addEventListener('click', () => {
+    addModal.classList.remove('open');
+});
+
+addModal.addEventListener('click', (e) => {
+    if (e.target === addModal) {
+        addModal.classList.remove('open');
+    }
+});
+
+// ============================================================
 // FORMULAR – Geburtstag hinzufügen
 // ============================================================
 
@@ -191,7 +210,12 @@ $('#add-form').addEventListener('submit', (e) => {
     saveBirthdays();
     renderCalendar();
     e.target.reset();
-    burstConfetti(8);
+    
+    // Modal schließen
+    addModal.classList.remove('open');
+    
+    // Konfetti vom Button aus
+    burstConfetti(12);
 });
 
 // ============================================================
@@ -206,8 +230,8 @@ function burstConfetti(count = 12) {
             position: fixed;
             top: 50%;
             left: 50%;
-            width: 8px;
-            height: 8px;
+            width: 10px;
+            height: 10px;
             background: ${colors[Math.floor(Math.random() * colors.length)]};
             border-radius: 2px;
             pointer-events: none;
@@ -287,7 +311,7 @@ $('#btn-download').addEventListener('click', () => {
 });
 
 // ============================================================
-// HTML GENERATOR
+// HTML GENERATOR (Hier vollständig eingefügt)
 // ============================================================
 
 function generateBirthdayHTML(person) {
@@ -308,7 +332,6 @@ function generateBirthdayHTML(person) {
     `).join('');
 
     const fromHtml = from ? `<p class="from">- von ${from}</p>` : '';
-
     const baseStyles = getTemplateStyles(template);
     const decorations = getTemplateDecorations(template);
 
@@ -318,9 +341,7 @@ function generateBirthdayHTML(person) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy Birthday, ${name}!</title>
-<style>
-${baseStyles}
-</style>
+<style>${baseStyles}</style>
 </head>
 <body>
     ${decorations}
@@ -328,9 +349,7 @@ ${baseStyles}
         <div class="card">
             <div class="age-badge">${age} Jahre</div>
             <h1>Happy Birthday,<br><span class="name">${name}</span>!</h1>
-            <div class="message">
-                ${messagesHtml}
-            </div>
+            <div class="message">${messagesHtml}</div>
             ${fromHtml}
             ${wishes.length ? `
             <div class="wishes-section">
@@ -338,7 +357,6 @@ ${baseStyles}
                 <ul class="wishes">${wishesHtml}</ul>
             </div>` : ''}
 
-            <!-- KUCHEN MIT KERZEN -->
             <div class="cake-section">
                 <h2 class="cake-title">Blas die Kerzen aus!</h2>
                 <p class="cake-hint" id="cakeHint">Klick auf die Kerzen oder puste ins Mikrofon</p>
@@ -351,7 +369,6 @@ ${baseStyles}
                 <div class="cake-wish" id="cakeWish"></div>
             </div>
 
-            <!-- GESCHENK -->
             <div class="gift-section">
                 <button class="gift-btn" onclick="openGift()">
                     <span class="gift-emoji">🎁</span>
@@ -362,16 +379,12 @@ ${baseStyles}
                 </div>
             </div>
 
-            <!-- MUSIK-BUTTON -->
             <button class="music-toggle" id="musicToggle" onclick="toggleMusic()" title="Musik an/aus">
                 <span id="musicIcon">♪</span>
             </button>
         </div>
     </div>
     <script>
-        // ============================================================
-        // KONFETTI
-        // ============================================================
         const colors = ['#f472b6', '#a78bfa', '#fbbf24', '#6ee7b7', '#38bdf8'];
         function makeConfetti() {
             for (let i = 0; i < 60; i++) {
@@ -386,9 +399,6 @@ ${baseStyles}
         }
         makeConfetti();
 
-        // ============================================================
-        // SOUNDS
-        // ============================================================
         function playWinSound() {
             const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             const now = audioCtx.currentTime;
@@ -421,9 +431,6 @@ ${baseStyles}
             osc.stop(audioCtx.currentTime + 0.3);
         }
 
-        // ============================================================
-        // KERZEN
-        // ============================================================
         const candleCount = ${Math.min(Math.max(age, 3), 10)};
         const candlesContainer = document.getElementById('candles');
         const cakeWish = document.getElementById('cakeWish');
@@ -453,7 +460,6 @@ ${baseStyles}
             }
         }
 
-        // Mikrofon
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
             navigator.mediaDevices.getUserMedia({ audio: true })
                 .then(stream => {
@@ -483,9 +489,6 @@ ${baseStyles}
                 .catch(() => {});
         }
 
-        // ============================================================
-        // GESCHENK
-        // ============================================================
         function openGift() {
             const btn = document.querySelector('.gift-btn');
             const reveal = document.getElementById('giftReveal');
@@ -497,9 +500,6 @@ ${baseStyles}
             playWinSound();
         }
 
-        // ============================================================
-        // MUSIK (Happy Birthday)
-        // ============================================================
         let musicPlaying = false;
         let musicCtx = null;
         let musicTimeout = null;
@@ -565,7 +565,6 @@ ${baseStyles}
             }, (totalDuration + 1.5) * 1000);
         }
 
-        // Musik startet beim ersten Klick
         document.addEventListener('click', function initMusic() {
             if (!musicPlaying && !musicCtx) startMusic();
             document.removeEventListener('click', initMusic);
@@ -574,10 +573,6 @@ ${baseStyles}
 </body>
 </html>`;
 }
-
-// ============================================================
-// TEMPLATES
-// ============================================================
 
 function getTemplateStyles(template) {
     const common = `
@@ -592,418 +587,103 @@ function getTemplateStyles(template) {
             overflow-x: hidden;
             position: relative;
         }
-        .container {
-            position: relative;
-            z-index: 2;
-            max-width: 640px;
-            width: 100%;
-        }
-        .card {
-            padding: 48px 40px;
-            border-radius: 24px;
-            text-align: center;
-            position: relative;
-            animation: popIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        @keyframes popIn {
-            0% { transform: scale(0.7); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        .age-badge {
-            display: inline-block;
-            padding: 6px 18px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 800;
-            margin-bottom: 20px;
-            letter-spacing: 0.5px;
-        }
-        h1 {
-            font-size: 2.2rem;
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 24px;
-        }
-        .name {
-            display: inline-block;
-            font-size: 2.6rem;
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shine 3s linear infinite;
-        }
-        @keyframes shine {
-            to { background-position: 200% center; }
-        }
-        .message {
-            margin-bottom: 20px;
-            text-align: left;
-            font-size: 1.05rem;
-            line-height: 1.7;
-        }
+        .container { position: relative; z-index: 2; max-width: 640px; width: 100%; }
+        .card { padding: 48px 40px; border-radius: 24px; text-align: center; position: relative; animation: popIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes popIn { 0% { transform: scale(0.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        .age-badge { display: inline-block; padding: 6px 18px; border-radius: 20px; font-size: 0.85rem; font-weight: 800; margin-bottom: 20px; letter-spacing: 0.5px; }
+        h1 { font-size: 2.2rem; font-weight: 800; line-height: 1.2; margin-bottom: 24px; }
+        .name { display: inline-block; font-size: 2.6rem; background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shine 3s linear infinite; }
+        @keyframes shine { to { background-position: 200% center; } }
+        .message { margin-bottom: 20px; text-align: left; font-size: 1.05rem; line-height: 1.7; }
         .message p { margin-bottom: 8px; }
-        .from {
-            font-style: italic;
-            font-size: 0.95rem;
-            margin-bottom: 24px;
-            opacity: 0.75;
-        }
-        .wishes-section {
-            margin: 32px 0;
-            padding: 24px;
-            border-radius: 16px;
-        }
-        .wishes-section h2 {
-            font-size: 1.1rem;
-            margin-bottom: 16px;
-            font-weight: 700;
-        }
-        .wishes {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .wishes li {
-            font-size: 1rem;
-            font-weight: 600;
-            padding: 8px 12px;
-            border-radius: 10px;
-            animation: slideIn 0.5s ease both;
-        }
-        .wish-icon {
-            margin-right: 6px;
-        }
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateX(-20px); }
-            to   { opacity: 1; transform: translateX(0); }
-        }
-
-        /* KUCHEN */
-        .cake-section {
-            margin: 32px 0;
-            text-align: center;
-        }
-        .cake-title {
-            font-size: 1.15rem;
-            margin-bottom: 6px;
-            font-weight: 700;
-        }
-        .cake-hint {
-            font-size: 0.78rem;
-            opacity: 0.6;
-            margin-bottom: 20px;
-        }
-        .cake {
-            position: relative;
-            width: 220px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .candles {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 4px;
-            z-index: 2;
-        }
-        .candle {
-            width: 10px;
-            height: 42px;
-            background: linear-gradient(180deg, #fbbf24, #f59e0b);
-            border-radius: 3px;
-            position: relative;
-            cursor: pointer;
-            transition: opacity 0.4s, transform 0.4s;
-        }
-        .candle:hover {
-            transform: translateY(-2px);
-        }
-        .candle .flame {
-            position: absolute;
-            top: -16px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 12px;
-            height: 18px;
-            background: radial-gradient(circle at 50% 70%, #fef08a, #f97316);
-            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-            animation: flicker 0.15s ease-in-out infinite alternate;
-            box-shadow: 0 0 14px rgba(251, 191, 36, 0.8);
-        }
-        @keyframes flicker {
-            0%   { transform: translateX(-50%) scale(1) rotate(-3deg); }
-            100% { transform: translateX(-50%) scale(1.1) rotate(3deg); }
-        }
+        .from { font-style: italic; font-size: 0.95rem; margin-bottom: 24px; opacity: 0.75; }
+        .wishes-section { margin: 32px 0; padding: 24px; border-radius: 16px; }
+        .wishes-section h2 { font-size: 1.1rem; margin-bottom: 16px; font-weight: 700; }
+        .wishes { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .wishes li { font-size: 1rem; font-weight: 600; padding: 8px 12px; border-radius: 10px; animation: slideIn 0.5s ease both; }
+        .wish-icon { margin-right: 6px; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+        .cake-section { margin: 32px 0; text-align: center; }
+        .cake-title { font-size: 1.15rem; margin-bottom: 6px; font-weight: 700; }
+        .cake-hint { font-size: 0.78rem; opacity: 0.6; margin-bottom: 20px; }
+        .cake { position: relative; width: 220px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+        .candles { display: flex; gap: 10px; margin-bottom: 4px; z-index: 2; }
+        .candle { width: 10px; height: 42px; background: linear-gradient(180deg, #fbbf24, #f59e0b); border-radius: 3px; position: relative; cursor: pointer; transition: opacity 0.4s, transform 0.4s; }
+        .candle:hover { transform: translateY(-2px); }
+        .candle .flame { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); width: 12px; height: 18px; background: radial-gradient(circle at 50% 70%, #fef08a, #f97316); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; animation: flicker 0.15s ease-in-out infinite alternate; box-shadow: 0 0 14px rgba(251, 191, 36, 0.8); }
+        @keyframes flicker { 0% { transform: translateX(-50%) scale(1) rotate(-3deg); } 100% { transform: translateX(-50%) scale(1.1) rotate(3deg); } }
         .candle.blown .flame { display: none; }
         .candle.blown { opacity: 0.5; }
-        .cake-top, .cake-middle, .cake-bottom {
-            width: 100%;
-            border-radius: 10px;
-        }
-        .cake-top {
-            height: 32px;
-            background: linear-gradient(180deg, #fda4af, #fb7185);
-            border-radius: 14px 14px 0 0;
-        }
-        .cake-middle {
-            height: 44px;
-            background: linear-gradient(180deg, #fcd34d, #fbbf24);
-        }
-        .cake-bottom {
-            height: 44px;
-            background: linear-gradient(180deg, #fb7185, #e11d48);
-            border-radius: 0 0 10px 10px;
-        }
-        .cake-wish {
-            margin-top: 20px;
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: #db2777;
-            opacity: 0;
-            transform: scale(0.5);
-            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .cake-wish.show {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        /* GESCHENK */
-        .gift-section {
-            margin-top: 32px;
-            position: relative;
-        }
-        .gift-btn {
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            font-family: inherit;
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-            padding: 16px 24px;
-            border-radius: 20px;
-            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            animation: bounce 2s ease-in-out infinite;
-        }
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50%      { transform: translateY(-8px); }
-        }
+        .cake-top, .cake-middle, .cake-bottom { width: 100%; border-radius: 10px; }
+        .cake-top { height: 32px; background: linear-gradient(180deg, #fda4af, #fb7185); border-radius: 14px 14px 0 0; }
+        .cake-middle { height: 44px; background: linear-gradient(180deg, #fcd34d, #fbbf24); }
+        .cake-bottom { height: 44px; background: linear-gradient(180deg, #fb7185, #e11d48); border-radius: 0 0 10px 10px; }
+        .cake-wish { margin-top: 20px; font-size: 1.15rem; font-weight: 800; color: #db2777; opacity: 0; transform: scale(0.5); transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .cake-wish.show { opacity: 1; transform: scale(1); }
+        .gift-section { margin-top: 32px; position: relative; }
+        .gift-btn { background: transparent; border: none; cursor: pointer; font-family: inherit; display: inline-flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 24px; border-radius: 20px; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); animation: bounce 2s ease-in-out infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
         .gift-emoji { font-size: 3rem; }
-        .gift-text {
-            font-size: 0.9rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-        .gift-reveal {
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%) scale(0.5);
-            opacity: 0;
-            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-            width: 100%;
-            padding: 24px;
-            border-radius: 16px;
-        }
-        .gift-message {
-            font-size: 1.15rem;
-            font-weight: 800;
-            line-height: 1.5;
-        }
-
-        /* MUSIK */
-        .music-toggle {
-            position: fixed;
-            top: 16px;
-            right: 16px;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: none;
-            background: rgba(255, 255, 255, 0.9);
-            cursor: pointer;
-            font-size: 1.2rem;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            z-index: 100;
-            transition: transform 0.2s;
-        }
-        .music-toggle:hover {
-            transform: scale(1.1);
-        }
-
-        /* KONFETTI */
-        .confetti {
-            position: fixed;
-            top: -20px;
-            width: 10px;
-            height: 10px;
-            border-radius: 2px;
-            pointer-events: none;
-            z-index: 1;
-            animation: fall linear infinite;
-        }
-        @keyframes fall {
-            to { transform: translateY(110vh) rotate(720deg); }
-        }
-
-        @media (max-width: 500px) {
-            .card { padding: 32px 24px; }
-            h1 { font-size: 1.6rem; }
-            .name { font-size: 2rem; }
-            .cake { width: 180px; }
-        }
+        .gift-text { font-size: 0.9rem; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; }
+        .gift-reveal { position: absolute; top: 0; left: 50%; transform: translateX(-50%) scale(0.5); opacity: 0; transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); width: 100%; padding: 24px; border-radius: 16px; }
+        .gift-message { font-size: 1.15rem; font-weight: 800; line-height: 1.5; }
+        .music-toggle { position: fixed; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.9); cursor: pointer; font-size: 1.2rem; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); z-index: 100; transition: transform 0.2s; }
+        .music-toggle:hover { transform: scale(1.1); }
+        .confetti { position: fixed; top: -20px; width: 10px; height: 10px; border-radius: 2px; pointer-events: none; z-index: 1; animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+        @media (max-width: 500px) { .card { padding: 32px 24px; } h1 { font-size: 1.6rem; } .name { font-size: 2rem; } .cake { width: 180px; } }
     `;
 
     if (template === 'confetti') {
         return common + `
-            body {
-                background: linear-gradient(135deg, #fce7f3 0%, #ede9fe 50%, #e0e7ff 100%);
-            }
-            .card {
-                background: #ffffff;
-                box-shadow: 0 30px 80px rgba(244, 114, 182, 0.25);
-                border: 2px solid #fbcfe8;
-            }
-            .age-badge {
-                background: linear-gradient(135deg, #f472b6, #a78bfa);
-                color: #fff;
-            }
+            body { background: linear-gradient(135deg, #fce7f3 0%, #ede9fe 50%, #e0e7ff 100%); }
+            .card { background: #ffffff; box-shadow: 0 30px 80px rgba(244, 114, 182, 0.25); border: 2px solid #fbcfe8; }
+            .age-badge { background: linear-gradient(135deg, #f472b6, #a78bfa); color: #fff; }
             h1 { color: #2d1b3d; }
-            .name {
-                background-image: linear-gradient(90deg, #f472b6, #a78bfa, #38bdf8, #f472b6);
-                background-size: 200% auto;
-            }
+            .name { background-image: linear-gradient(90deg, #f472b6, #a78bfa, #38bdf8, #f472b6); background-size: 200% auto; }
             .message { color: #4a3a5a; }
-            .wishes-section {
-                background: linear-gradient(135deg, #fdf2f8, #f5f3ff);
-                border: 1px solid #fbcfe8;
-            }
+            .wishes-section { background: linear-gradient(135deg, #fdf2f8, #f5f3ff); border: 1px solid #fbcfe8; }
             .wishes-section h2 { color: #db2777; }
-            .wishes li {
-                background: #fff;
-                color: #4a3a5a;
-                border: 1px solid #fbcfe8;
-            }
-            .gift-btn {
-                background: linear-gradient(135deg, #f472b6, #a78bfa);
-                color: #fff;
-                box-shadow: 0 10px 30px rgba(244, 114, 182, 0.4);
-            }
-            .gift-reveal {
-                background: linear-gradient(135deg, #fbbf24, #f472b6);
-                color: #fff;
-                box-shadow: 0 20px 60px rgba(251, 191, 36, 0.5);
-            }
+            .wishes li { background: #fff; color: #4a3a5a; border: 1px solid #fbcfe8; }
+            .gift-btn { background: linear-gradient(135deg, #f472b6, #a78bfa); color: #fff; box-shadow: 0 10px 30px rgba(244, 114, 182, 0.4); }
+            .gift-reveal { background: linear-gradient(135deg, #fbbf24, #f472b6); color: #fff; box-shadow: 0 20px 60px rgba(251, 191, 36, 0.5); }
             .from { color: #7a6a8a; }
         `;
     }
 
     if (template === 'elegant') {
         return common + `
-            body {
-                background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-            }
-            .card {
-                background: rgba(255, 255, 255, 0.05);
-                backdrop-filter: blur(20px);
-                border: 1px solid rgba(212, 175, 55, 0.3);
-                box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-            }
-            .age-badge {
-                background: linear-gradient(135deg, #d4af37, #f7e98e);
-                color: #1e1b4b;
-            }
+            body { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); }
+            .card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
+            .age-badge { background: linear-gradient(135deg, #d4af37, #f7e98e); color: #1e1b4b; }
             h1 { color: #f1f5f9; }
-            .name {
-                background-image: linear-gradient(90deg, #d4af37, #f7e98e, #d4af37);
-                background-size: 200% auto;
-            }
+            .name { background-image: linear-gradient(90deg, #d4af37, #f7e98e, #d4af37); background-size: 200% auto; }
             .message { color: #cbd5e1; }
-            .wishes-section {
-                background: rgba(212, 175, 55, 0.05);
-                border: 1px solid rgba(212, 175, 55, 0.2);
-            }
+            .wishes-section { background: rgba(212, 175, 55, 0.05); border: 1px solid rgba(212, 175, 55, 0.2); }
             .wishes-section h2 { color: #d4af37; }
-            .wishes li {
-                background: rgba(212, 175, 55, 0.08);
-                color: #e2e8f0;
-                border: 1px solid rgba(212, 175, 55, 0.15);
-            }
-            .gift-btn {
-                background: linear-gradient(135deg, #d4af37, #f7e98e);
-                color: #1e1b4b;
-                box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
-            }
-            .gift-reveal {
-                background: linear-gradient(135deg, #d4af37, #fbbf24);
-                color: #1e1b4b;
-                box-shadow: 0 20px 60px rgba(212, 175, 55, 0.6);
-            }
+            .wishes li { background: rgba(212, 175, 55, 0.08); color: #e2e8f0; border: 1px solid rgba(212, 175, 55, 0.15); }
+            .gift-btn { background: linear-gradient(135deg, #d4af37, #f7e98e); color: #1e1b4b; box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4); }
+            .gift-reveal { background: linear-gradient(135deg, #d4af37, #fbbf24); color: #1e1b4b; box-shadow: 0 20px 60px rgba(212, 175, 55, 0.6); }
             .from { color: #94a3b8; }
             .cake-title, .cake-hint, .cake-wish { color: #f1f5f9; }
             .cake-wish.show { color: #d4af37; }
-            .confetti {
-                background: #d4af37 !important;
-                opacity: 0.5;
-            }
-            .music-toggle {
-                background: rgba(212, 175, 55, 0.9);
-                color: #1e1b4b;
-            }
+            .confetti { background: #d4af37 !important; opacity: 0.5; }
+            .music-toggle { background: rgba(212, 175, 55, 0.9); color: #1e1b4b; }
         `;
     }
 
-    // Retro (Fallback)
     return common + `
-        body {
-            background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 50%, #fecaca 100%);
-        }
-        .card {
-            background: #fffbf5;
-            box-shadow: 0 30px 80px rgba(251, 146, 60, 0.3);
-            border: 3px dashed #fb923c;
-        }
-        .age-badge {
-            background: linear-gradient(135deg, #fb923c, #f59e0b);
-            color: #fff;
-        }
-        h1 {
-            color: #7c2d12;
-            font-family: 'Courier New', monospace;
-        }
-        .name {
-            background-image: linear-gradient(90deg, #fb923c, #ef4444, #f59e0b, #fb923c);
-            background-size: 200% auto;
-            font-family: 'Courier New', monospace;
-        }
+        body { background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 50%, #fecaca 100%); }
+        .card { background: #fffbf5; box-shadow: 0 30px 80px rgba(251, 146, 60, 0.3); border: 3px dashed #fb923c; }
+        .age-badge { background: linear-gradient(135deg, #fb923c, #f59e0b); color: #fff; }
+        h1 { color: #7c2d12; font-family: 'Courier New', monospace; }
+        .name { background-image: linear-gradient(90deg, #fb923c, #ef4444, #f59e0b, #fb923c); background-size: 200% auto; font-family: 'Courier New', monospace; }
         .message { color: #78350f; }
-        .wishes-section {
-            background: #fef3c7;
-            border: 2px dashed #f59e0b;
-        }
+        .wishes-section { background: #fef3c7; border: 2px dashed #f59e0b; }
         .wishes-section h2 { color: #b45309; }
-        .wishes li {
-            background: #fffbeb;
-            color: #78350f;
-            border: 1px solid #fcd34d;
-        }
-        .gift-btn {
-            background: linear-gradient(135deg, #f59e0b, #ef4444);
-            color: #fff;
-            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
-        }
-        .gift-reveal {
-            background: linear-gradient(135deg, #ef4444, #f59e0b);
-            color: #fff;
-            box-shadow: 0 20px 60px rgba(239, 68, 68, 0.5);
-        }
+        .wishes li { background: #fffbeb; color: #78350f; border: 1px solid #fcd34d; }
+        .gift-btn { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4); }
+        .gift-reveal { background: linear-gradient(135deg, #ef4444, #f59e0b); color: #fff; box-shadow: 0 20px 60px rgba(239, 68, 68, 0.5); }
         .from { color: #92400e; }
         .cake-title, .cake-hint { color: #78350f; }
         .cake-wish.show { color: #b45309; }
@@ -1021,8 +701,8 @@ function getTemplateDecorations(template) {
 }
 
 // ============================================================
-// INIT
+// INIT (WICHTIG: Startet den Kalender!)
 // ============================================================
 
 renderCalendar();
-console.log('Cake ready!');
+console.log('Cake ready! 🎂');

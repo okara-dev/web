@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>okara.dev — Micro Apps</title>
+    <meta name="description" content="Eine Sammlung kleiner, feiner Web-Apps. Alle clientseitig, alle ohne Backend, alle Open Source.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300ff87'/%3E%3Cstop offset='1' stop-color='%23ffd60a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%2306080d'/%3E%3Ccircle cx='50' cy='50' r='20' fill='none' stroke='url(%23g)' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='7' fill='url(%23g)'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #05070c;
+            --bg-card: rgba(255, 255, 255, 0.025);
+            --bg-card-hover: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.07);
+            --border-hover: rgba(255, 255, 255, 0.18);
+
+            --text: #ffffff;
+            --text-dim: #8b95a5;
+            --text-mute: #4a5262;
+
+            --neon: #00ff87;
+            --floodlight: #ffd60a;
+
+            --font-sans: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --font-serif: 'Instrument Serif', serif;
+
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+        }
+
+        /* ============================================================
+           AURORA HINTERGRUND
+           ============================================================ */
+
+        .aurora {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .aurora-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.35;
+            will-change: transform;
+        }
+
+        .blob-1 {
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, #00ff87, transparent 70%);
+            top: -200px; left: -150px;
+            animation: float1 20s ease-in-out infinite;
+        }
+        .blob-2 {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, #00d4ff, transparent 70%);
+            top: 30%; right: -200px;
+            animation: float2 25s ease-in-out infinite;
+        }
+        .blob-3 {
+            width: 550px; height: 550px;
+            background: radial-gradient(circle, #ffd60a, transparent 70%);
+            bottom: -250px; left: 30%;
+            opacity: 0.2;
+            animation: float3 22s ease-in-out infinite;
+        }
+        .blob-4 {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, #ff4b9b, transparent 70%);
+            top: 50%; left: 50%;
+            opacity: 0.12;
+            animation: float1 30s ease-in-out infinite reverse;
+        }
+
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(80px, -60px) scale(1.1); }
+            66% { transform: translate(-60px, 60px) scale(0.95); }
+        }
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-100px, 80px) scale(1.15); }
+        }
+        @keyframes float3 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(60px, -80px) scale(1.1); }
+        }
+
+        /* Noise-Overlay für Tiefe */
+        .noise {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.4;
+            mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+        }
+
+        /* Grid-Overlay */
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 70%);
+        }
+
+        /* Maus-Spotlight */
+        .spotlight {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 255, 135, 0.06), transparent 60%);
+            pointer-events: none;
+            z-index: 2;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s;
+            will-change: transform;
+        }
+
+        /* ============================================================
+           LAYOUT
+           ============================================================ */
+
+        .wrap {
+            position: relative;
+            z-index: 3;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 3rem;
+        }
+
+        /* ============================================================
+           HEADER — Modern, editorial
+           ============================================================ */
+
+        .hero {
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--text);
+        }
+
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--neon);
+            box-shadow: 0 0 20px var(--neon);
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(0.85); }
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .pill {
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .pill .live-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--neon);
+            box-shadow: 0 0 10px var(--neon);
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(3.5rem, 9vw, 8rem);
+            line-height: 0.92;
+            letter-spacing: -0.03em;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            background: linear-gradient(135deg, var(--neon) 0%, var(--floodlight) 50%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 40px rgba(0, 255, 135, 0.25));
+        }
+
+        .hero-sub {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--text-dim);
+            max-width: 560px;
+            font-weight: 400;
+        }
+
+        .hero-sub strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .meta-value {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: var(--text);
+            line-height: 1;
+        }
+
+        .meta-label {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-mute);
+        }
+
+        /* ============================================================
+           CONTROLS
+           ============================================================ */
+
+        .controls {
+            display: flex;
+            gap: 0.6rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 0.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .search-wrap {
+            flex: 1;
+            min-width: 220px;
+            position: relative;
+        }
+
+        .search-wrap input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            font-family: var(--font-sans);
+            font-size: 0.88rem;
+            font-weight: 500;
+            outline: none;
+        }
+
+        .search-wrap input::placeholder { color: var(--text-mute); }
+
+        .search-icon {
+            position: absolute;
+            left: 0.9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-mute);
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.55rem 0.9rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-dim);
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .filter-btn:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .filter-btn.active {
+            background: var(--text);
+            color: var(--bg);
+            border-color: var(--text);
+        }
+
+        /* ============================================================
+           BENTO GRID
+           ============================================================ */
+
+        .bento {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1rem;
+            grid-auto-rows: minmax(180px, auto);
+        }
+
+        /* Featured Card (2x2) */
+        .bento .featured {
+            grid-column: span 3;
+            grid-row: span 2;
+        }
+
+        /* Standard (2x1) */
+        .bento .standard {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        /* Small (1x1) */
+        .bento .small {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        /* Wide (3x1) */
+        .bento .wide {
+            grid-column: span 3;
+            grid-row: span 1;
+        }
+
+        /* ============================================================
+           APP CARD
+           ============================================================ */
+
+        .app-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 1.6rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            color: inherit;
+            overflow: hidden;
+            isolation: isolate;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(20px) saturate(1.3);
+            -webkit-backdrop-filter: blur(20px) saturate(1.3);
+        }
+
+        /* Border-Glow bei Hover */
+        .app-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg,
+                color-mix(in srgb, var(--accent) 60%, transparent),
+                transparent 40%,
+                transparent 60%,
+                color-mix(in srgb, var(--accent) 60%, transparent));
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+                    mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .app-card:hover::before { opacity: 1; }
+
+        /* Glow-Hintergrund */
+        .app-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+                color-mix(in srgb, var(--accent) 15%, transparent),
+                transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .app-card:hover::after { opacity: 1; }
+
+        .app-card:hover {
+            transform: translateY(-3px);
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 80px color-mix(in srgb, var(--accent) 8%, transparent);
+        }
+
+        .app-card > * { position: relative; z-index: 2; }
+
+        /* Top-Bereich */
+        .app-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.2rem;
+            gap: 0.5rem;
+        }
+
+        .app-icon-wrap {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            background: color-mix(in srgb, var(--accent) 10%, rgba(255, 255, 255, 0.02));
+            border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+            transition: all 0.4s;
+            flex-shrink: 0;
+        }
+
+        .app-card:hover .app-icon-wrap {
+            transform: scale(1.08) rotate(-4deg);
+            background: color-mix(in srgb, var(--accent) 18%, transparent);
+            border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+            box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 30%, transparent);
+        }
+
+        .app-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.3rem 0.65rem;
+            border-radius: 100px;
+            background: color-mix(in srgb, var(--accent) 8%, transparent);
+            border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .app-badge.new::before {
+            content: '●';
+            font-size: 0.5rem;
+            animation: dotPulse 1.5s ease-in-out infinite;
+        }
+
+        /* Titel */
+        .app-title {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.6rem;
+            color: var(--text);
+        }
+
+        .featured .app-title { font-size: 2.8rem; }
+
+        /* Beschreibung */
+        .app-desc {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: var(--text-dim);
+            font-weight: 400;
+            flex-grow: 1;
+        }
+
+        .featured .app-desc {
+            font-size: 0.95rem;
+            max-width: 90%;
+        }
+
+        /* Footer */
+        .app-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .app-meta {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: var(--text-mute);
+            text-transform: uppercase;
+        }
+
+        .app-arrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--text-mute);
+            transition: all 0.3s;
+        }
+
+        .app-card:hover .app-arrow {
+            color: var(--accent);
+            gap: 0.5rem;
+        }
+
+        .app-arrow svg {
+            width: 14px;
+            height: 14px;
+            transition: transform 0.3s;
+        }
+
+        .app-card:hover .app-arrow svg {
+            transform: translate(2px, -2px);
+        }
+
+        /* ============================================================
+           EMPTY STATE
+           ============================================================ */
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 5rem 1rem;
+            color: var(--text-mute);
+        }
+
+        .empty-state .emoji {
+            font-size: 3.5rem;
+            display: block;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state p { font-size: 0.95rem; }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+
+        .hub-footer {
+            margin-top: 5rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-mute);
+            font-weight: 500;
+        }
+
+        .hub-footer .footer-brand {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--text);
+        }
+
+        .hub-footer a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.2s;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .hub-footer a:hover { color: var(--neon); }
+
+        .heart {
+            color: #ff4b9b;
+            display: inline-block;
+            animation: heartBeat 1.6s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.25); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+
+        @media (max-width: 1100px) {
+            .bento { grid-template-columns: repeat(4, 1fr); }
+            .bento .featured { grid-column: span 4; grid-row: span 1; }
+            .bento .wide { grid-column: span 4; }
+            .bento .standard, .bento .small { grid-column: span 2; }
+        }
+
+        @media (max-width: 700px) {
+            .wrap { padding: 1.5rem 1rem 2rem; }
+            .bento { grid-template-columns: 1fr; }
+            .bento .featured,
+            .bento .standard,
+            .bento .small,
+            .bento .wide { grid-column: span 1; grid-row: span 1; }
+            .hero-title { font-size: clamp(2.5rem, 12vw, 5rem); }
+            .featured .app-title { font-size: 2.2rem; }
+            .hero-meta { gap: 1.2rem; }
+            .meta-value { font-size: 1.7rem; }
+            .controls { padding: 0.4rem; }
+            .filter-group { width: 100%; justify-content: space-between; }
+            .filter-btn { flex: 1; padding: 0.5rem 0.4rem; font-size: 0.68rem; }
+            .hero-top { margin-bottom: 2rem; }
+            .spotlight { display: none; }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hintergründe -->
+    <div class="aurora">
+        <div class="aurora-blob blob-1"></div>
+        <div class="aurora-blob blob-2"></div>
+        <div class="aurora-blob blob-3"></div>
+        <div class="aurora-blob blob-4"></div>
+    </div>
+    <div class="grid-overlay"></div>
+    <div class="noise"></div>
+    <div class="spotlight" id="spotlight"></div>
+
+    <div class="wrap">
+        <!-- HERO -->
+        <header class="hero">
+            <div class="hero-top">
+                <div class="brand">
+                    okara.dev
+                    <div class="brand-dot"></div>
+                </div>
+                <div class="hero-actions">
+                    <div class="pill">
+                        <span class="live-dot"></span>
+                        Alle Systeme online
+                    </div>
+                </div>
+            </div>
+
+            <h1 class="hero-title">
+                Kleine Apps.<br>
+                <em>Große Ideen.</em>
+            </h1>
+
+            <p class="hero-sub">
+                Eine Sammlung von <strong>Micro-Apps</strong> – alle clientseitig,
+                alle ohne Backend, alle Open Source. Gebaut für den Spaß am Detail
+                und das gute Gefühl, dass deine Daten bei dir bleiben.
+            </p>
+
+            <div class="hero-meta">
+                <div class="meta-item">
+                    <div class="meta-value" id="appCount">—</div>
+                    <div class="meta-label">Apps</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-value">100%</div>
+                    <div class="meta-label">Lokal</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-value">0</div>
+                    <div class="meta-label">Tracker</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-value">MIT</div>
+                    <div class="meta-label">Lizenz</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTROLS -->
+        <div class="controls">
+            <div class="search-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="App suchen…" autocomplete="off">
+            </div>
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all">Alle</button>
+                <button class="filter-btn" data-filter="tool">Tools</button>
+                <button class="filter-btn" data-filter="fun">Fun</button>
+                <button class="filter-btn" data-filter="personal">Persönlich</button>
+                <button class="filter-btn" data-filter="football">Sport</button>
+            </div>
+        </div>
+
+        <!-- BENTO GRID -->
+        <div class="bento" id="appsGrid"></div>
+
+        <!-- FOOTER -->
+        <footer class="hub-footer">
+            <div class="footer-brand">okara.dev — micro</div>
+            <div>
+                Made with <span class="heart">♥</span> und Vanilla JS · <a href="https://github.com/okara-dev" target="_blank" rel="noopener">GitHub</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ============================================================
+        // APP DATA — sortiert nach Wichtigkeit/Größe
+        // ============================================================
+        // size: 'featured' (2x2), 'standard' (2x1), 'wide' (3x1), 'small' (2x1)
+        // new: true → zeigt "Neu"-Badge
+        // ============================================================
+
+        const APPS = [
+            {
+                id: 'xi',
+                name: 'XI',
+                icon: '⚽',
+                tag: 'Sport',
+                category: 'football',
+                accent: '#00ff87',
+                size: 'featured',
+                new: false,
+                desc: 'Positionsspezifischer Fußball-Performance-Rechner mit 9 Positionen, 80/20-Gewichtung, Spielzeit-Effizienz und Scorer-Bonus. Produziert Ratings von 2.0 bis 10.0 mit Kategorien- und Top-Stat-Details.',
+                tech: 'Vanilla JS · CSS',
+                url: './XI/index.html'
+            },
+            {
+                id: 'notenpilot',
+                name: 'NotenPilot',
+                icon: '✈️',
+                tag: 'Tool',
+                category: 'tool',
+                accent: '#00e5ff',
+                size: 'standard',
+                new: true,
+                desc: 'Oberstufen-Notenrechner nach KKMK-Schlüssel inkl. Baden-Württemberg-Aufrundungsregel.',
+                tech: 'Vanilla JS',
+                url: './notenpilot/index.html'
+            },
+            {
+                id: 'morseLink',
+                name: 'MorseLink',
+                icon: '📡',
+                tag: 'Tool',
+                category: 'tool',
+                accent: '#39ff14',
+                size: 'standard',
+                new: true,
+                desc: 'Morse-Code-Übersetzer (Deutsch) in beide Richtungen – Retro-Terminal-Look mit Copy-Funktion.',
+                tech: 'Vanilla JS',
+                url: './morseLink/index.html'
+            },
+            {
+                id: 'gluecksrad',
+                name: 'Glücksrad',
+                icon: '🎡',
+                tag: 'Fun',
+                category: 'fun',
+                accent: '#ffd60a',
+                size: 'standard',
+                new: false,
+                desc: 'Anpassbares Glücksrad mit bis zu 12 Werten, realistischer Easing-Animation, Sound und Konfetti.',
+                tech: 'Canvas · Web Audio',
+                url: './gluecksrad/index.html'
+            },
+            {
+                id: 'cake',
+                name: 'Cake',
+                icon: '🎂',
+                tag: 'Personal',
+                category: 'personal',
+                accent: '#ff4b9b',
+                size: 'small',
+                new: false,
+                desc: 'Geburtstagskalender & personalisierte Geburtstagsseiten mit Konfetti, Elegant- und Retro-Templates.',
+                tech: 'localStorage',
+                url: './cake/index.html'
+            },
+            {
+                id: 'diary',
+                name: 'Diary',
+                icon: '📔',
+                tag: 'Personal',
+                category: 'personal',
+                accent: '#ff8c42',
+                size: 'small',
+                new: false,
+                desc: 'Digitales Tagebuch mit Foto des Tages, Stimmungs-Skala und farbcodierten Kalender-Punkten.',
+                tech: 'localStorage',
+                url: './diary/index.html'
+            },
+            {
+                id: 'timelock',
+                name: 'TimeLock',
+                icon: '⏳',
+                tag: 'Personal',
+                category: 'personal',
+                accent: '#a78bfa',
+                size: 'small',
+                new: false,
+                desc: 'Digitale Zeitkapsel: Brief an dein zukünftiges Ich – lesbar erst nach 3, 6 oder 12 Monaten.',
+                tech: 'localStorage',
+                url: './timelock/index.html'
+            },
+            {
+                id: 'kurio',
+                name: 'Kurio',
+                icon: '💱',
+                tag: 'Tool',
+                category: 'tool',
+                accent: '#00d4ff',
+                size: 'standard',
+                new: false,
+                desc: 'Währungsrechner mit Live-Kursen für über 50 Währungen und 7/30/90-Tage-Charts.',
+                tech: 'fetch · Chart.js',
+                url: './kurio/index.html'
+            },
+            {
+                id: 'qry',
+                name: 'QRY',
+                icon: '📱',
+                tag: 'Tool',
+                category: 'tool',
+                accent: '#00ff87',
+                size: 'standard',
+                new: false,
+                desc: 'QR-Code-Generator für Text, URLs, WLAN-Zugänge und Passwörter. Größe und Fehlerkorrektur anpassbar.',
+                tech: 'qrcode.js',
+                url: './qry/index.html'
+            },
+            {
+                id: 'pulse',
+                name: 'Pulse',
+                icon: '💓',
+                tag: 'Tool',
+                category: 'tool',
+                accent: '#ff4b4b',
+                size: 'wide',
+                new: false,
+                desc: 'Statische Frontend-App mit Docker/Nginx-Setup. Interaktives Interface, lokal gehostet.',
+                tech: 'Docker · Nginx',
+                url: './pulse/index.html'
+            }
+        ];
+
+        // ============================================================
+        // RENDER
+        // ============================================================
+
+        const grid = document.getElementById('appsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const appCountEl = document.getElementById('appCount');
+        const spotlight = document.getElementById('spotlight');
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        function renderApps() {
+            const filtered = APPS.filter(app => {
+                const matchesFilter = currentFilter === 'all' || app.category === currentFilter;
+                const matchesSearch =
+                    currentSearch === '' ||
+                    app.name.toLowerCase().includes(currentSearch) ||
+                    app.desc.toLowerCase().includes(currentSearch) ||
+                    app.tag.toLowerCase().includes(currentSearch);
+                return matchesFilter && matchesSearch;
+            });
+
+            appCountEl.textContent = APPS.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <span class="emoji">🕵️</span>
+                        <p>Keine App gefunden. Versuch einen anderen Suchbegriff oder Filter.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Bei gefilterter Ansicht: alle auf gleiche Größe normalisieren
+            // (sonst wirkt das Bento-Grid bei 1-2 Ergebnissen kaputt)
+            const isFiltered = currentFilter !== 'all' || currentSearch !== '';
+
+            grid.innerHTML = filtered.map(app => {
+                const sizeClass = isFiltered ? 'standard' : app.size;
+                const newBadge = app.new ? '<span class="app-badge new">Neu</span>' : `<span class="app-badge">${app.tag}</span>`;
+
+                return `
+                    <a href="${app.url}" class="app-card ${sizeClass}" style="--accent: ${app.accent};" data-id="${app.id}">
+                        <div class="app-top">
+                            <div class="app-icon-wrap">${app.icon}</div>
+                            ${newBadge}
+                        </div>
+                        <h2 class="app-title">${app.name}</h2>
+                        <p class="app-desc">${app.desc}</p>
+                        <div class="app-footer">
+                            <span class="app-meta">${app.tech}</span>
+                            <span class="app-arrow">
+                                Öffnen
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+
+            attachCardListeners();
+        }
+
+        // Maus-Spotlight pro Karte
+        function attachCardListeners() {
+            document.querySelectorAll('.app-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = ((e.clientX - rect.left) / rect.width) * 100;
+                    const y = ((e.clientY - rect.top) / rect.height) * 100;
+                    card.style.setProperty('--mouse-x', `${x}%`);
+                    card.style.setProperty('--mouse-y', `${y}%`);
+                });
+            });
+        }
+
+        // ============================================================
+        // EVENTS
+        // ============================================================
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderApps();
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value.toLowerCase().trim();
+            renderApps();
+        });
+
+        // Globaler Maus-Spotlight
+        document.addEventListener('mousemove', (e) => {
+            spotlight.style.left = e.clientX + 'px';
+            spotlight.style.top = e.clientY + 'px';
+        });
+
+        document.addEventListener('mouseleave', () => {
+            spotlight.style.opacity = '0';
+        });
+
+        document.addEventListener('mouseenter', () => {
+            spotlight.style.opacity = '1';
+        });
+
+        // ============================================================
+        // INIT
+        // ============================================================
+
+        renderApps();
+    </script>
+</body>
+</html>
