@@ -1,11 +1,16 @@
 const tabs = document.querySelectorAll('.tab');
 const panels = document.querySelectorAll('.panel');
-const generateBtn = document.getElementById('generate');
-const downloadBtn = document.getElementById('download');
 const qrContainer = document.getElementById('qrcode');
+const qrPlaceholder = document.getElementById('qr-placeholder');
+const downloadBtn = document.getElementById('download');
 const sizeInput = document.getElementById('size');
 const sizeValue = document.getElementById('size-value');
 const eccSelect = document.getElementById('ecc');
+const colorInput = document.getElementById('color');
+
+let qrCodeInstance = null;
+let currentPayload = '';
+let updateTimeout = null;
 
 // Tab-Wechsel
 tabs.forEach(tab => {
@@ -14,15 +19,24 @@ tabs.forEach(tab => {
         panels.forEach(p => p.classList.remove('active'));
         tab.classList.add('active');
         document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+        triggerUpdate(); // Sofort updaten beim Tab-Wechsel
     });
 });
 
-// Größen-Anzeige
+// Slider Anzeige
 sizeInput.addEventListener('input', () => {
-    sizeValue.textContent = sizeInput.value;
+    sizeValue.textContent = sizeInput.value + ' px';
+    triggerUpdate();
 });
 
-// Payload je nach Tab bauen
+// Alle Inputs überwachen (für Live-Update)
+const inputs = document.querySelectorAll('input[type="text"], textarea, select, input[type="checkbox"], input[type="color"]');
+inputs.forEach(input => {
+    input.addEventListener('input', triggerUpdate);
+    input.addEventListener('change', triggerUpdate);
+});
+
+// Payload bauen
 function buildPayload() {
     const activeTab = document.querySelector('.tab.active').dataset.tab;
 
@@ -32,9 +46,8 @@ function buildPayload() {
         const enc = document.getElementById('wlan-enc').value;
         const hidden = document.getElementById('wlan-hidden').checked;
 
-        if (!ssid) throw new Error('Bitte eine SSID eingeben.');
+        if (!ssid) return ''; // Kein Code anzeigen, wenn leer
 
-        // Sonderzeichen escapen
         const esc = s => s.replace(/([\\;,:"])/g, '\\$1');
         const passPart = enc === 'nopass' ? '' : `P:${esc(pass)};`;
         const hiddenPart = hidden ? 'H:true;' : '';
@@ -42,48 +55,62 @@ function buildPayload() {
     }
 
     if (activeTab === 'passwort') {
-        const pw = document.getElementById('pw-input').value;
-        if (!pw) throw new Error('Bitte ein Passwort eingeben.');
-        return pw;
+        return document.getElementById('pw-input').value;
     }
 
-    const text = document.getElementById('text-input').value.trim();
-    if (!text) throw new Error('Bitte einen Text eingeben.');
-    return text;
+    return document.getElementById('text-input').value.trim();
 }
 
-// QR-Code erzeugen
-generateBtn.addEventListener('click', () => {
-    let payload;
-    try {
-        payload = buildPayload();
-    } catch (e) {
-        alert(e.message);
+// QR-Code erzeugen (Live)
+function generateQR() {
+    const payload = buildPayload();
+    
+    // Wenn leer, Platzhalter zeigen und Code löschen
+    if (!payload) {
+        qrContainer.innerHTML = '';
+        qrPlaceholder.classList.remove('hidden');
+        downloadBtn.disabled = true;
+        currentPayload = '';
         return;
     }
 
+    // Wenn sich nichts geändert hat, nicht neu rendern
     const size = parseInt(sizeInput.value, 10);
     const ecc = eccSelect.value;
+    const color = colorInput.value;
+    const settingsHash = `${payload}-${size}-${ecc}-${color}`;
+    
+    if (settingsHash === currentPayload) return;
+    currentPayload = settingsHash;
 
-    // Container leeren
     qrContainer.innerHTML = '';
+    qrPlaceholder.classList.add('hidden');
+    downloadBtn.disabled = false;
 
     try {
-        new QRCode(qrContainer, {
+        qrCodeInstance = new QRCode(qrContainer, {
             text: payload,
             width: size,
             height: size,
-            colorDark: '#000000',
+            colorDark: color,
             colorLight: '#ffffff',
             correctLevel: QRCode.CorrectLevel[ecc] || QRCode.CorrectLevel.M
         });
-        downloadBtn.hidden = false;
     } catch (e) {
-        alert('Fehler beim Erzeugen: ' + e.message);
+        console.error("QR Fehler:", e);
+        // Bei zu langem Text z.B. Fehler abfangen
+        qrContainer.innerHTML = `<p style="color:red; font-size:12px; text-align:center;">Text zu lang für QR-Code.</p>`;
+        downloadBtn.disabled = true;
     }
-});
+}
 
-// Download als PNG
+// Debounce-Funktion, damit nicht bei jedem Tastendruck sofort gerendert wird (Performance)
+function triggerUpdate() {
+    if (updateTimeout) clearTimeout(updateTimeout);
+    updateTimeout = setTimeout(generateQR, 150); // 150ms warten
+}
+
+// Download
 downloadBtn.addEventListener('click', () => {
     const canvas = qrContainer.querySelector('canvas');
     const img = qrContainer.querySelector('img');
@@ -98,7 +125,10 @@ downloadBtn.addEventListener('click', () => {
     }
 
     const link = document.createElement('a');
-    link.download = 'qrcode.png';
+    link.download = 'qry-code.png';
     link.href = dataUrl;
     link.click();
 });
+
+// Initialer Aufruf, falls Text schon im Feld steht
+triggerUpdate();

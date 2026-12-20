@@ -3,72 +3,120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QRY | QR Code Generator</title>
+    <title>QRY | Neon Lab</title>
     <link rel="icon" type="image/svg+xml" href="src/assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
-    <main class="container">
-        <h1>QRY | QR Code Generator</h1>
-        <p class="subtitle">WLAN, Passwort oder Text – direkt im Browser erzeugt.</p>
+    <!-- Hintergrund-Effekte -->
+    <div class="bg-glow glow-cyan"></div>
+    <div class="bg-glow glow-magenta"></div>
+    <div class="bg-grid"></div>
 
+    <main class="container">
+        <header class="header">
+            <div class="logo-mark">QRY</div>
+            <h1>Neon Lab</h1>
+            <p class="subtitle">Erzeuge stylische QR-Codes live im Browser.</p>
+        </header>
+
+        <!-- Tabs -->
         <div class="tabs">
             <button class="tab active" data-tab="text">Text</button>
             <button class="tab" data-tab="wlan">WLAN</button>
             <button class="tab" data-tab="passwort">Passwort</button>
         </div>
 
-        <!-- Text -->
-        <section class="panel active" id="panel-text">
-            <label for="text-input">Text oder URL</label>
-            <textarea id="text-input" rows="4" placeholder="https://example.com"></textarea>
-        </section>
+        <!-- Panels -->
+        <div class="panels">
+            <section class="panel active" id="panel-text">
+                <div class="input-group">
+                    <label>Text oder URL</label>
+                    <textarea id="text-input" rows="3" placeholder="https://okara-dev.github.io"></textarea>
+                </div>
+            </section>
 
-        <!-- WLAN -->
-        <section class="panel" id="panel-wlan">
-            <label for="wlan-ssid">SSID (Netzwerkname)</label>
-            <input type="text" id="wlan-ssid" placeholder="MeinWLAN">
+            <section class="panel" id="panel-wlan">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Netzwerkname (SSID)</label>
+                        <input type="text" id="wlan-ssid" placeholder="MeinWLAN">
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Passwort</label>
+                        <input type="text" id="wlan-pass" placeholder="geheim123">
+                    </div>
+                    <div class="input-group">
+                        <label>Verschlüsselung</label>
+                        <select id="wlan-enc">
+                            <option value="WPA">WPA/WPA2</option>
+                            <option value="WEP">WEP</option>
+                            <option value="nopass">Offen</option>
+                        </select>
+                    </div>
+                </div>
+                <label class="checkbox">
+                    <input type="checkbox" id="wlan-hidden"> Verstecktes Netzwerk
+                </label>
+            </section>
 
-            <label for="wlan-pass">Passwort</label>
-            <input type="text" id="wlan-pass" placeholder="geheim123">
-
-            <label for="wlan-enc">Verschlüsselung</label>
-            <select id="wlan-enc">
-                <option value="WPA">WPA/WPA2</option>
-                <option value="WEP">WEP</option>
-                <option value="nopass">Kein Passwort</option>
-            </select>
-
-            <label class="checkbox">
-                <input type="checkbox" id="wlan-hidden"> Verstecktes Netzwerk
-            </label>
-        </section>
-
-        <!-- Passwort -->
-        <section class="panel" id="panel-passwort">
-            <label for="pw-input">Passwort</label>
-            <input type="text" id="pw-input" placeholder="MeinPasswort123!">
-        </section>
-
-        <!-- Optionen -->
-        <div class="options">
-            <label for="size">Größe: <span id="size-value">256</span> px</label>
-            <input type="range" id="size" min="128" max="1024" step="32" value="256">
-
-            <label for="ecc">Fehlerkorrektur</label>
-            <select id="ecc">
-                <option value="L">L (7%)</option>
-                <option value="M" selected>M (15%)</option>
-                <option value="Q">Q (25%)</option>
-                <option value="H">H (30%)</option>
-            </select>
+            <section class="panel" id="panel-passwort">
+                <div class="input-group">
+                    <label>Sicheres Passwort</label>
+                    <input type="text" id="pw-input" placeholder="MeinPasswort123!">
+                </div>
+            </section>
         </div>
 
-        <button id="generate" class="generate-btn">QR-Code erzeugen</button>
+        <!-- Einstellungen -->
+        <div class="settings-panel">
+            <div class="setting">
+                <label for="size">Größe <span id="size-value">256 px</span></label>
+                <input type="range" id="size" min="128" max="1024" step="32" value="256">
+            </div>
+            
+            <div class="setting-row">
+                <div class="setting">
+                    <label for="ecc">Fehlerkorrektur</label>
+                    <select id="ecc">
+                        <option value="L">L (7%)</option>
+                        <option value="M" selected>M (15%)</option>
+                        <option value="Q">Q (25%)</option>
+                        <option value="H">H (30%)</option>
+                    </select>
+                </div>
+                <div class="setting">
+                    <label for="color">Farbe</label>
+                    <div class="color-picker-wrap">
+                        <input type="color" id="color" value="#000000">
+                    </div>
+                </div>
+            </div>
+        </div>
 
-        <div class="output">
-            <div id="qrcode"></div>
-            <button id="download" class="download-btn" hidden>Als PNG herunterladen</button>
+        <!-- Ausgabe -->
+        <div class="output-section">
+            <div class="qr-wrapper">
+                <div id="qrcode"></div>
+                <div class="qr-placeholder" id="qr-placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <p>Bereit zum Scannen</p>
+                </div>
+            </div>
+            
+            <button id="download" class="download-btn" disabled>
+                <span class="icon">↓</span> Als PNG herunterladen
+            </button>
         </div>
     </main>
 

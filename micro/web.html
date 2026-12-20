@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Web Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Helles, editoriales Farbschema */
+      --bg: #fdfdfc;
+      --text: #1a1a1a;
+      --text-muted: #6b7280;
+      --card-bg: #ffffff;
+      --card-border: #e5e7eb;
+      --card-hover: #f9fafb;
+      --accent: #ff4d4d;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+    }
+
+    /* Automatischer Dark Mode */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a0a0a;
+        --text: #f3f4f6;
+        --text-muted: #9ca3af;
+        --card-bg: #141414;
+        --card-border: #262626;
+        --card-hover: #1f1f1f;
+        --accent: #ff6b6b;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      /* Sehr subtiles Raster im Hintergrund für Tiefe */
+      background-image: 
+        linear-gradient(var(--card-border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--card-border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      background-position: center top;
+    }
+
+    /* Overlay, damit das Raster nicht zu aufdringlich ist */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      opacity: 0.85;
+      z-index: -1;
+      pointer-events: none;
+      mask-image: radial-gradient(circle at center, transparent 30%, black 90%);
+      -webkit-mask-image: radial-gradient(circle at center, transparent 30%, black 90%);
+    }
+
+    .shell {
+      width: min(1100px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 80px 0 60px;
+    }
+
+    /* --- HEADER --- */
+    header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 64px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(3.5rem, 8vw, 6rem);
+      line-height: 0.9;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .count-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 8px 16px;
+      border-radius: 100px;
+    }
+
+    .count-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981; /* Grüner Live-Punkt */
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+    }
+
+    /* --- GRID --- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    /* --- MODERN CARDS --- */
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 180px;
+      padding: 28px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* Sanfter Farbverlauf beim Hover im Hintergrund */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, var(--card-hover), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: -1;
+    }
+
+    .card:hover {
+      border-color: var(--text-muted);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .card:hover {
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .number {
+      font-family: 'Inter', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--card-border);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .arrow {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s;
+    }
+
+    .card:hover .arrow {
+      transform: translate(4px, -4px);
+      color: var(--accent);
+    }
+
+    .name {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      margin-top: auto;
+      padding-top: 24px;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      margin-top: 80px;
+      padding-top: 32px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .footer-left {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 768px) {
+      .shell { padding: 40px 0; width: calc(100% - 32px); }
+      header { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 40px; }
+      .count-badge { align-self: flex-start; }
+      .grid { grid-template-columns: 1fr; gap: 16px; }
+      .card { min-height: 140px; padding: 24px; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <span class="eyebrow">Digital Garden</span>
+        <h1>Web <em>Hub.</em></h1>
+      </div>
+      <div class="count-badge">
+        <span class="count-dot"></span>
+        11 Projekte online
+      </div>
+    </header>
+
+    <section class="grid" aria-label="Meine Webseiten">
+      <a class="card" href="https://okara-dev.github.io/web/micro/cake">
+        <div class="card-top"><span class="number">01</span><span class="arrow">↗</span></div>
+        <span class="name">Cake</span>
+      </a>
+      <a class="card" href="https://okara-dev.github.io/web/micro/gluecksrad">
+        <div class="card-top"><span class="number">02</span><span class="arrow">↗</span></div>
+        <span class="name">Glücksrad</span>
+      </a>
+      <a class="card" href="https://okara-dev.github.io/web/micro/kurio">
+        <div class="card-top"><span class="number">03</span><span class="arrow">↗</span></div>
+        <span class="name">Kurio</span>
+      </a>
+      <a class="card" href="https://okara-dev.github.io/web/micro/morselink">
+        <div class="card-top"><span class="number">04</span><span class="arrow">↗</span></div>
+        <span class="name">MorseLink</span>
+      </a>
+      <a class="card" href="https://okara-dev.github.io/web/micro/notenpilot">
+        <div class="card-top"><span class="number">05</span><span class="arrow">↗</span></div>
+        <span class="name">Notenpilot</span>
+      </a>
+      <a class="card" href="https://okara-dev.github.io/web/micro/pfand-o-mat>
+        <div class="card-top"><span class="number">06</span><span class="arrow">↗</span></div>
+        <span class="name">Pfand-O-Mat</span>
+      </a>
+      <a class="card" href="https://okara-dev.github.io/web/micro/pulse">
+        <div class="card-top"><span class="number">07</span><span class="arrow">↗</span></div>
+        <span class="name">Pulse</span>
+      </a>
+      <a class="card" href="https://okara-dev.github.io/web/micro/qry">
+        <div class="card-top"><span class="number">08</span><span class="arrow">↗</span></div>
+        <span class="name">QRY</span>
+      </a>
+      <a class="card" href="https://okara-dev.github.io/web/micro/timelock">
+        <div class="card-top"><span class="number">09</span><span class="arrow">↗</span></div>
+        <span class="name">TimeLock</span>
+      </a>
+      <a class="card" href="https://okara-dev.github.io/web/micro/XI">
+        <div class="card-top"><span class="number">10</span><span class="arrow">↗</span></div>
+        <span class="name">XI</span>
+      </a>
+      <a class="card" href="https://okara-dev.github.io/web/micro/vault">
+        <div class="card-top"><span class="number">11</span><span class="arrow">↗</span></div>
+        <span class="name">Vault</span>
+      </a>
+    </section>
+
+    <footer>
+      <div class="footer-left">okara.dev</div>
+      <div>© 2026 · Designed with Vanilla CSS</div>
+    </footer>
+  </main>
+</body>
+</html>

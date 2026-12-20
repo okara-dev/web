@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Vault – Dein Passwort-Tresor</title>
+  <link rel="icon" type="image/svg+xml" href="src/assets/favicon.svg" />
+  <link rel="stylesheet" href="src/style.css?v=4" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <!-- ============ LOCK / SETUP SCREEN ============ -->
+  <section id="lockScreen" class="screen active">
+    <div class="card lock-card">
+      <div class="logo">
+        <svg viewBox="0 0 64 64" width="42" height="42">
+          <path d="M32 8 L52 17 V36 C52 48 32 58 32 58 C32 58 12 48 12 36 V17 Z"
+                fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="32" cy="30" r="4.5" fill="currentColor"/>
+          <rect x="30" y="33" width="4" height="10" rx="2" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <h1 class="brand">Vault</h1>
+      <p class="tagline">Deine Passwörter. Verschlüsselt. Für immer sicher.</p>
+
+      <form id="setupForm" class="form hidden" autocomplete="off">
+        <h2>6-stelligen PIN festlegen</h2>
+        <div class="field">
+          <input type="password" id="setupPin" placeholder="PIN (6 Ziffern)"
+                 inputmode="numeric" maxlength="6" autocomplete="new-password" />
+        </div>
+        <div class="field">
+          <input type="password" id="setupPin2" placeholder="PIN bestätigen"
+                 inputmode="numeric" maxlength="6" autocomplete="new-password" />
+        </div>
+        <p class="hint warn">⚠️ Vergiss diesen PIN nicht – er schützt alle deine Daten.</p>
+        <button type="submit" class="btn primary" id="setupSubmitBtn">Tresor erstellen</button>
+      </form>
+
+      <form id="unlockForm" class="form hidden" autocomplete="off">
+        <h2>Tresor entsperren</h2>
+        <div class="field">
+          <input type="password" id="unlockPin" placeholder="PIN (6 Ziffern)"
+                 inputmode="numeric" maxlength="6" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn primary" id="unlockSubmitBtn">Entsperren</button>
+        <p class="hint" id="lockoutHint" style="display:none;"></p>
+        <button type="button" class="btn ghost" id="resetVault">PIN vergessen? → Neu starten</button>
+      </form>
+
+      <p class="footnote">AES-256-GCM · PBKDF2 · 100% lokal im Browser</p>
+    </div>
+  </section>
+
+  <!-- ============ VAULT SCREEN ============ -->
+  <section id="vaultScreen" class="screen">
+    <header class="topbar">
+      <div class="topbar-left">
+        <svg viewBox="0 0 64 64" width="26" height="26" class="topbar-logo">
+          <path d="M32 8 L52 17 V36 C52 48 32 58 32 58 C32 58 12 48 12 36 V17 Z"
+                fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="32" cy="30" r="4.5" fill="currentColor"/>
+          <rect x="30" y="33" width="4" height="10" rx="2" fill="currentColor"/>
+        </svg>
+        <span class="topbar-title">Vault</span>
+      </div>
+      <div class="topbar-right">
+        <button class="btn ghost small" id="exportBtn">⬇️ Export</button>
+        <button class="btn ghost small" id="importBtn">⬆️ Import</button>
+        <input type="file" id="importFile" accept="application/json" style="display:none" />
+        <button class="btn ghost small" id="lockBtn">🔒 Sperren</button>
+      </div>
+    </header>
+
+    <main class="vault-main">
+      <!-- Tabs -->
+      <nav class="tabs" role="tablist" aria-label="Bereiche">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="entries">Einträge</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="generator">Generator</button>
+        <button class="tab hidden" role="tab" aria-selected="false" data-tab="add" id="addTab">Hinzufügen</button>
+      </nav>
+
+      <!-- Tab: Einträge -->
+      <section class="tab-panel active" data-panel="entries">
+        <div class="card panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Gespeicherte Passwörter</h2>
+            <span class="count" id="entryCount">0</span>
+          </div>
+          <div class="search-field">
+            <input type="text" id="searchInput" placeholder="🔍 Suchen…" />
+          </div>
+          <ul id="entryList" class="entry-list"></ul>
+          <p class="empty" id="emptyMsg">Noch keine Einträge. Füge dein erstes Passwort hinzu!</p>
+          <button class="btn primary" id="newEntryBtn" style="margin-top:18px;">
+            ➕ Eintrag erstellen
+          </button>
+        </div>
+      </section>
+
+      <!-- Tab: Generator -->
+      <section class="tab-panel" data-panel="generator">
+        <div class="card panel">
+          <h2 class="panel-title">Passwort-Generator</h2>
+          <div class="gen-output">
+            <input type="text" id="genResult" readonly placeholder="Klicke auf Generieren" />
+            <button class="icon-btn" id="genCopy" title="Kopieren">📋</button>
+            <button class="icon-btn" id="genRefresh" title="Neu generieren">🔄</button>
+          </div>
+          <div class="gen-options">
+            <label class="slider-label">
+              Länge: <span id="genLenVal">16</span>
+              <input type="range" id="genLen" min="8" max="64" value="16" />
+            </label>
+            <div class="toggles">
+              <label><input type="checkbox" id="genUpper" checked /> A-Z</label>
+              <label><input type="checkbox" id="genLower" checked /> a-z</label>
+              <label><input type="checkbox" id="genDigits" checked /> 0-9</label>
+              <label><input type="checkbox" id="genSymbols" checked /> !@#$</label>
+            </div>
+          </div>
+          <button class="btn primary" id="genBtn">Neues Passwort generieren</button>
+        </div>
+      </section>
+
+      <!-- Tab: Hinzufügen (erscheint erst nach Klick auf „Eintrag erstellen“) -->
+      <section class="tab-panel" data-panel="add">
+        <div class="card panel">
+          <h2 class="panel-title">Eintrag speichern</h2>
+          <form id="entryForm" autocomplete="off">
+            <div class="field">
+              <input type="text" id="entryName" placeholder="Name (z. B. Google)" required />
+            </div>
+            <div class="field">
+              <input type="text" id="entryPassword" placeholder="Passwort" required />
+            </div>
+            <button type="submit" class="btn primary">Speichern</button>
+            <button type="button" class="btn ghost" id="cancelAdd">Abbrechen</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- Edit-Modal -->
+  <div id="editModal" class="modal hidden">
+    <div class="card modal-card">
+      <h2>Eintrag bearbeiten</h2>
+      <form id="editForm" autocomplete="off">
+        <div class="field">
+          <input type="text" id="editName" placeholder="Name" required />
+        </div>
+        <div class="field">
+          <input type="text" id="editPassword" placeholder="Passwort" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn ghost" id="editCancel">Abbrechen</button>
+          <button type="submit" class="btn primary">Speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="src/main.js?v=4"></script>
+</body>
+</html>
