@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pfand-O-Mat · Zähler & Ziele</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2314161b%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%236fce72%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M27%2012h10M28%2012v10l-6%208v20h20V30l-6-8V12M22%2038h20%22%20fill%3D%22none%22%20stroke%3D%22%236fce72%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#2E7D32">
+    <link rel="stylesheet" href="src/style.css?v=20" />
+</head>
+<body>
+<div class="hub-bar" role="banner"><span class="hub-brand"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2314161b%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%236fce72%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M27%2012h10M28%2012v10l-6%208v20h20V30l-6-8V12M22%2038h20%22%20fill%3D%22none%22%20stroke%3D%22%236fce72%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" alt="">Pfand-O-Mat</span><a href="../web.html">Alle Projekte</a></div>
+    <header>
+        <h1>♻️ Pfand-O-Mat</h1>
+        <p class="subhead">Dein persönlicher Flaschen-Zählomat mit Zielen</p>
+    </header>
+
+    <main>
+        <!-- Zähler-Bereich -->
+        <section id="counter" class="card">
+            <div class="counter-header">
+                <h2>📦 Pfandzähler</h2>
+                <span class="badge" id="totalValue">0,00 €</span>
+            </div>
+            <p class="count-label">Anzahl Flaschen</p>
+            <p class="count-big" id="count">0</p>
+            <div class="button-group">
+                <button id="increment" class="btn btn-primary">➕ +1</button>
+                <button id="decrement" class="btn btn-secondary" disabled>➖ −1</button>
+                <button id="reset" class="btn btn-danger">🔄 Zurücksetzen</button>
+            </div>
+        </section>
+
+        <!-- Ziel-Bereich -->
+        <section id="goal" class="card">
+            <div class="goal-header">
+                <h2>🎯 Sparziel</h2>
+                <span id="goalStatus" class="badge goal-badge">⏳</span>
+            </div>
+            <div class="goal-display">
+                <span id="goalDisplay">Kein Ziel gesetzt</span>
+            </div>
+            <div class="goal-input-group">
+                <input type="number" id="goalInput" placeholder="Anzahl Flaschen" min="1" step="1" />
+                <button id="setGoal" class="btn btn-goal">Ziel setzen</button>
+                <button id="clearGoal" class="btn btn-danger small">❌ entfernen</button>
+            </div>
+            <div class="progress-wrapper">
+                <progress id="goalProgress" value="0" max="100"></progress>
+                <span id="progressPercent">0 %</span>
+            </div>
+        </section>
+
+        <!-- Info / Reset -->
+        <div class="action-row">
+            <button id="hardReset" class="btn btn-outline">🗑️ Alle Daten löschen</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>💾 Automatisch gespeichert · <span id="lastSaved">heute</span></p>
+    </footer>
+
+    <script src="src/main.js?v=5"></script>
+<div class="hub-foot" role="contentinfo"><span>okara.dev</span><span>© 2026</span></div>
+</body>
+</html>

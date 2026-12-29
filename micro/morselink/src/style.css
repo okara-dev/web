@@ -1,0 +1,225 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Share+Tech+Mono&display=swap');
+
+:root {
+    --bg: #0a0a0a;
+    --panel: #111;
+    --text: #e0e0e0;
+    --muted: #666;
+    --green: #39ff14;
+    --green-dim: rgba(57, 255, 20, 0.2);
+    --border: #333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Fira Code', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* CRT Scanlines Effekt */
+.scanlines {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0,0,0,0.2) 50%,
+        rgba(0,0,0,0.2)
+    );
+    background-size: 100% 4px;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 600px;
+    z-index: 2;
+}
+
+header {
+    margin-bottom: 1.5rem;
+}
+
+.terminal-header {
+    background: #1a1a1a;
+    padding: 8px 12px;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    border-bottom: none;
+}
+
+.dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+}
+.dot.red { background: #ff5f56; }
+.dot.yellow { background: #ffbd2e; }
+.dot.green { background: #27c93f; }
+
+.terminal-title {
+    margin-left: auto;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+header h1 {
+    font-size: 2.8rem;
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--green);
+    text-shadow: 0 0 10px var(--green-dim);
+    letter-spacing: 2px;
+    line-height: 1.2;
+    margin-top: 10px;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.card {
+    background: var(--panel);
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 0 30px rgba(57, 255, 20, 0.05);
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--green);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+textarea {
+    width: 100%;
+    padding: 12px;
+    background: #050505;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'Fira Code', monospace;
+    font-size: 1rem;
+    resize: vertical;
+    transition: border-color 0.3s ease;
+}
+
+textarea#outputText {
+    color: var(--green);
+    font-weight: 600;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 10px var(--green-dim);
+}
+
+.button-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+}
+
+button {
+    flex: 1;
+    padding: 14px;
+    border-radius: 6px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+}
+
+.primary-btn {
+    background: var(--green);
+    color: #000;
+    border: 2px solid var(--green);
+}
+
+.primary-btn:hover {
+    background: transparent;
+    color: var(--green);
+    box-shadow: 0 0 15px var(--green-dim);
+}
+
+.secondary-btn {
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--border);
+}
+
+.secondary-btn:hover:not(:disabled) {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.secondary-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.status-msg {
+    text-align: center;
+    font-size: 0.85rem;
+    min-height: 20px;
+    color: var(--green);
+}
+/* Design-Schicht: nur Aussehen, keine Logik. Zum Zurücksetzen den Link in index.html entfernen. */
+:root{color-scheme:dark;--font:Archivo,system-ui,sans-serif;--font-sans:var(--font);--font-main:var(--font);--radius:14px;--radius-lg:18px;--radius-sm:10px}
+body{font-family:Archivo,system-ui,sans-serif;color:#f1f2f5;background:radial-gradient(900px 420px at 50% -120px,#62f56a22,transparent),#14161b fixed}
+::selection{background:#62f56a;color:#14161b}
+:focus-visible{outline:2px solid #62f56a;outline-offset:2px}
+:root{--bg:#14161b;--panel:#1c1f26;--border:#343946;--text:#f1f2f5;--muted:#9ba1af;--green:#62f56a;}
+.card,.panel{background:#1c1f26;border:1px solid #343946;box-shadow:0 14px 34px #0005;backdrop-filter:none}
+input:not([type=range],[type=checkbox],[type=radio],[type=color],.title-input),select,textarea{background:#101217;color:#f1f2f5;border:1px solid #343946;border-radius:10px}
+input:focus,select:focus,textarea:focus{border-color:#62f56a;background:#101217}
+.primary-btn{background:#62f56a;border-color:#62f56a;color:#14161b;box-shadow:none;text-shadow:none}
+.terminal-header{background:#101217}
+.scanlines{opacity:.2}
+
+/* === Minimal-Design === */
+body{background:#111318!important;padding-top:76px!important;padding-bottom:64px!important;line-height:1.5}
+body::before,body::after,.scanlines,.bg-confetti,.chalkboard-bg,.bubble,.card::before,.card::after{display:none!important}
+.card,.panel,.container{background:#181b21;border:1px solid #2a2f3a;border-radius:14px;box-shadow:none!important;backdrop-filter:none}
+button,input,select,textarea{font-family:inherit;border-radius:10px;box-shadow:none!important;text-shadow:none!important}
+button{letter-spacing:0;text-transform:none;transition:filter .15s,border-color .15s}
+button:not(:disabled):hover{filter:brightness(1.12);transform:none}
+h1,h2,h3{letter-spacing:-.02em;text-shadow:none!important}
+.hub-bar,.hub-foot{position:fixed;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(16px,4vw,40px);background:#111318;font:500 14px/1 Archivo,system-ui,sans-serif;color:#9ba1af}
+.hub-bar{top:0;height:56px;border-bottom:1px solid #2a2f3a}
+.hub-foot{bottom:0;height:40px;border-top:1px solid #2a2f3a;font-size:12px}
+.hub-bar a{color:#9ba1af;text-decoration:none}
+.hub-bar a:hover{color:#f1f2f5}
+.hub-brand{display:flex;align-items:center;gap:10px;color:#f1f2f5;font-weight:700}
+.hub-brand img{width:28px;height:28px}

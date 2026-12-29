@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XI — Fußball-Performance</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2314161b%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%2327e58a%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M14%2018l16%2028M30%2018L14%2046M42%2018h10M42%2046h10M47%2018v28%22%20fill%3D%22none%22%20stroke%3D%22%2327e58a%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/style.css?v=20">
+</head>
+<body>
+<div class="hub-bar" role="banner"><span class="hub-brand"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2314161b%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%2327e58a%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M14%2018l16%2028M30%2018L14%2046M42%2018h10M42%2046h10M47%2018v28%22%20fill%3D%22none%22%20stroke%3D%22%2327e58a%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" alt="">XI</span><a href="../web.html">Alle Projekte</a></div>
+    <!-- Hintergrund-Effekte -->
+    <div class="bg-pitch"></div>
+    <div class="bg-noise"></div>
+    <div class="bg-glow glow-top"></div>
+    <div class="bg-glow glow-bottom"></div>
+    <div class="bg-floodlight"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>XI<span>.</span></h1>
+                <div class="logo-tag">Match Performance</div>
+            </div>
+            <p class="subtitle">Positions-spezifische Performance-Bewertung</p>
+            <div class="stat-badge" id="statCount">0 Stats aktiv</div>
+        </header>
+
+        <!-- SPIELZEIT -->
+        <div class="time-section">
+            <div class="time-input-group">
+                <label>Spieldauer</label>
+                <div class="input-wrap">
+                    <input type="number" id="matchDuration" value="90" min="1" max="120">
+                    <span class="unit">min</span>
+                </div>
+            </div>
+            <div class="time-input-group">
+                <label>Eigene Spielzeit</label>
+                <div class="input-wrap">
+                    <input type="number" id="ownMinutes" value="90" min="0" max="120">
+                    <span class="unit">min</span>
+                </div>
+            </div>
+            <div class="time-info" id="timeInfo">
+                <span class="time-badge">🟢 Volle Spielzeit</span>
+            </div>
+        </div>
+
+        <!-- POSITIONEN -->
+        <div class="position-selector" id="positionSelector"></div>
+
+        <!-- STATS GRID -->
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <!-- ACTIONS -->
+        <div class="actions">
+            <button class="evaluate-btn" onclick="openResult()">
+                Performance bewerten
+            </button>
+            <button class="reset-btn" onclick="resetStats()">Zurücksetzen</button>
+        </div>
+
+        <div class="info-footer">
+            <span>⚡ 80/20 Gewichtung</span>
+            <span class="divider">|</span>
+            <span>🎯 Kategorien-gewichtet</span>
+        </div>
+    </div>
+
+    <!-- RESULT OVERLAY -->
+    <div class="result-overlay" id="resultOverlay">
+        <div class="result-container">
+            <div class="result-header">
+                <div class="logo">
+                    <h2>Player of the Match</h2>
+                </div>
+                <button class="close-btn" onclick="closeResult()">✕</button>
+            </div>
+            <div class="result-content" id="resultContent"></div>
+        </div>
+    </div>
+
+    <script src="src/main.js?v=6"></script>
+<div class="hub-foot" role="contentinfo"><span>okara.dev</span><span>© 2026</span></div>
+</body>
+</html>

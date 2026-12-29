@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NotenPilot | Dein Kurs zum Abi</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2314161b%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%233ad8ff%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M14%2048l18-33%2018%2033-18-9zM32%2015v24%22%20fill%3D%22none%22%20stroke%3D%22%233ad8ff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="src/style.css?v=20">
+</head>
+<body>
+<div class="hub-bar" role="banner"><span class="hub-brand"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2314161b%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%233ad8ff%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M14%2048l18-33%2018%2033-18-9zM32%2015v24%22%20fill%3D%22none%22%20stroke%3D%22%233ad8ff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" alt="">Notenpilot</span><a href="../web.html">Alle Projekte</a></div>
+    <div class="chalkboard-bg"></div>
+    <div class="app-container">
+        <header>
+            <div class="logo-area">
+                <span class="logo-icon">✈️</span>
+                <h1>NotenPilot</h1>
+            </div>
+            <p class="subtitle">Berechne deine Oberstufen-Note nach dem offiziellen KKMK-Schlüssel.</p>
+        </header>
+
+        <main class="card">
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="maxPoints">Max. Punkte</label>
+                    <input type="number" id="maxPoints" placeholder="z.B. 100" min="1" value="100">
+                </div>
+                <div class="input-group">
+                    <label for="achievedPoints">Erreichte Punkte</label>
+                    <input type="number" id="achievedPoints" placeholder="z.B. 67" min="0" step="0.5">
+                </div>
+            </div>
+
+            <button id="calculateBtn" class="primary-btn">Note berechnen</button>
+
+            <div id="resultContainer" class="result-container hidden">
+                <div class="result-grid">
+                    <div class="result-box">
+                        <span class="label">Prozent</span>
+                        <span id="percentOutput" class="value">0%</span>
+                    </div>
+                    <div class="result-box highlight">
+                        <span class="label">Punkte</span>
+                        <span id="pointsOutput" class="value">0</span>
+                    </div>
+                    <div class="result-box">
+                        <span class="label">Note</span>
+                        <span id="gradeOutput" class="value">-</span>
+                    </div>
+                </div>
+                <p id="bwHint" class="bw-hint hidden">* Aufrundungsregel (Baden-Württemberg) angewendet.</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>Basierend auf dem KKMK-Standard-Notenschlüssel für die Oberstufe.</p>
+        </footer>
+    </div>
+    <script src="src/main.js"></script>
+<div class="hub-foot" role="contentinfo"><span>okara.dev</span><span>© 2026</span></div>
+</body>
+</html>

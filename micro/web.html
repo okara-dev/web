@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Web Hub</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2314161b%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23ff8a2a%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M10%2032h44M18%2032V18M32%2032v16M46%2032V18M18%2016h.1M32%2050h.1M46%2016h.1%22%20fill%3D%22none%22%20stroke%3D%22%23ff8a2a%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; --bg:#14161b; --panel:#1c1f26; --line:#e8eaf0; --text:#f1f2f5; --muted:#949aa8;
+      --orange:#ff8a2a; --cyan:#27c4f5; --pink:#f542d4; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { min-height:100vh; display:flex; flex-direction:column; justify-content:center; gap:28px;
+      padding:40px clamp(16px,4vw,56px); background:var(--bg); color:var(--text); font-family:Archivo,system-ui,sans-serif; }
+    header, main, footer { width:100%; max-width:1320px; margin:0 auto; }
+    header { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+    h1 { font-size:clamp(1.8rem,4vw,2.6rem); letter-spacing:-.02em; }
+    header p, footer { color:var(--muted); font-size:.9rem; }
+    main { background:var(--panel); border-radius:12px; padding:32px 24px; overflow-x:auto; }
+
+    ol { list-style:none; position:relative; height:540px; display:grid; grid-template-columns:48px repeat(var(--n,11),1fr) 48px;
+      min-width:calc(var(--n,11) * 80px + 96px); }
+    ol::before { content:""; position:absolute; left:0; right:0; top:calc(50% - 1px); height:2px; background:var(--line); }
+    li { position:relative; }
+
+    /* Start- und Heute-Linie */
+    .mark::before { content:""; position:absolute; left:50%; top:28px; bottom:50%; width:2px; margin-left:-1px; background:var(--c); }
+    .mark::after { content:""; position:absolute; left:50%; top:24px; width:9px; height:9px; margin-left:-4.5px; border-radius:50%; background:var(--c); }
+    .mark span { position:absolute; top:0; font-weight:700; font-style:italic; font-size:.85rem; white-space:nowrap; }
+    .start { --c:var(--cyan); }  .start span { left:12px; }
+    .today { --c:var(--pink); }  .today span { right:12px; }
+    .today::before { bottom:28px; }
+
+    /* Meilensteine */
+    li:not(.mark)::before { content:""; position:absolute; z-index:1; left:50%; top:50%; width:11px; height:11px;
+      transform:translate(-50%,-50%); border-radius:50%; background:var(--orange); }
+    a { position:absolute; left:50%; transform:translateX(-50%); width:max-content; display:flex; flex-direction:column;
+      align-items:center; gap:8px; color:inherit; text-decoration:none; font-size:.9rem; font-weight:500; }
+    .up a { bottom:calc(50% + var(--s)); padding-bottom:8px; }
+    .down a { top:calc(50% + var(--s)); padding-top:8px; }
+    a::after { content:""; position:absolute; left:50%; width:2px; height:var(--s); margin-left:-1px; background:var(--orange); }
+    .up a::after { top:100%; }  .down a::after { bottom:100%; }
+    .ico { position:relative; display:grid; place-items:center; width:52px; height:52px; border-radius:14px;
+      background:#272b35; border:2px solid #343946; font-size:1.3rem; font-weight:700; transition:border-color .15s, scale .15s; }
+    .ico::before { content:attr(data-letter); }
+    .ico:has(img)::before { content:none; }
+    .ico img { width:32px; height:32px; object-fit:contain; }
+    a:hover .ico, a:focus-visible .ico { border-color:var(--orange); scale:1.12; }
+    a:hover .name { color:var(--orange); }
+    a:focus-visible { outline:2px solid var(--orange); outline-offset:4px; border-radius:8px; }
+
+    /* Schmale Bildschirme: senkrechter Zeitstrahl */
+    @media (max-width:900px) {
+      ol { display:block; height:auto; min-width:0; }
+      ol::before { left:61px; right:auto; top:0; bottom:0; width:2px; height:auto; }
+      li:not(.mark) { display:flex; align-items:center; min-height:72px; }
+      li:not(.mark)::before { left:62px; }
+      a, .up a, .down a { position:static; transform:none; flex-direction:row; gap:14px; padding:0; margin-left:96px; }
+      a::after { display:none; }
+      .mark { height:36px; }
+      .mark::before { display:none; }
+      .mark::after { left:62px; top:13px; }
+      .mark span, .start span, .today span { left:96px; right:auto; top:8px; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Web Hub – Meilensteine</h1>
+    <p id="count">11 Projekte online</p>
+  </header>
+  <main>
+    <ol aria-label="Meine Webseiten">
+      <li class="mark start"><span>Projektbeginn &gt;</span></li>
+      <li class="up" data-date="2026-10-09" style="--s:44px">
+        <a href="https://okara-dev.github.io/web/micro/gluecksrad">
+          <span class="ico" data-letter="G"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2314161b%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23ffc83d%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M32%2014a19%2019%200%201%200%20.1%200M32%2014v38M15%2033h34M19%2020l26%2026M45%2020L19%2046%22%20fill%3D%22none%22%20stroke%3D%22%23ffc83d%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" alt="" onerror="this.remove()"></span>
+          <span class="name">Glücksrad</span>
+        </a>
+      </li>
+      <li class="down" data-date="2026-10-09" style="--s:56px">
+        <a href="https://okara-dev.github.io/web/micro/kurio">
+          <span class="ico" data-letter="K"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2314161b%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%232dd4a7%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M14%2046l12-14%209%208%2015-20M39%2020h11v11%22%20fill%3D%22none%22%20stroke%3D%22%232dd4a7%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" alt="" onerror="this.remove()"></span>
+          <span class="name">Kurio</span>
+        </a>
+      </li>
+      <li class="up" data-date="2026-10-09" style="--s:132px">
+        <a href="https://okara-dev.github.io/web/micro/pfand-o-mat">
+          <span class="ico" data-letter="P"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2314161b%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%236fce72%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M27%2012h10M28%2012v10l-6%208v20h20V30l-6-8V12M22%2038h20%22%20fill%3D%22none%22%20stroke%3D%22%236fce72%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" alt="" onerror="this.remove()"></span>
+          <span class="name">Pfand-O-Mat</span>
+        </a>
+      </li>
+      <li class="down" data-date="2026-10-09" style="--s:144px">
+        <a href="https://okara-dev.github.io/web/micro/pulse">
+          <span class="ico" data-letter="P"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2314161b%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%2335dff0%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M10%2034h11l6-18%2010%2033%206-15h11%22%20fill%3D%22none%22%20stroke%3D%22%2335dff0%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" alt="" onerror="this.remove()"></span>
+          <span class="name">Pulse</span>
+        </a>
+      </li>
+      <li class="up" data-date="2026-10-09" style="--s:64px">
+        <a href="https://okara-dev.github.io/web/micro/qry">
+          <span class="ico" data-letter="Q"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2314161b%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%237aa7ff%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M14%2014h13v13H14zM37%2014h13v13H37zM14%2037h13v13H14zM38%2038h4M49%2038v11H38%22%20fill%3D%22none%22%20stroke%3D%22%237aa7ff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" alt="" onerror="this.remove()"></span>
+          <span class="name">QRY</span>
+        </a>
+      </li>
+      <li class="down" data-date="2026-11-14" style="--s:76px">
+        <a href="https://okara-dev.github.io/web/micro/timelock">
+          <span class="ico" data-letter="T"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2314161b%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23ffb733%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M32%2012a20%2020%200%201%200%20.1%200M32%2021v12l9%206%22%20fill%3D%22none%22%20stroke%3D%22%23ffb733%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" alt="" onerror="this.remove()"></span>
+          <span class="name">TimeLock</span>
+        </a>
+      </li>
+      <li class="up" data-date="2026-11-14" style="--s:148px">
+        <a href="https://okara-dev.github.io/web/micro/XI">
+          <span class="ico" data-letter="X"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2314161b%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%2327e58a%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M14%2018l16%2028M30%2018L14%2046M42%2018h10M42%2046h10M47%2018v28%22%20fill%3D%22none%22%20stroke%3D%22%2327e58a%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" alt="" onerror="this.remove()"></span>
+          <span class="name">XI</span>
+        </a>
+      </li>
+      <li class="down" data-date="2026-12-04" style="--s:150px">
+        <a href="https://okara-dev.github.io/web/micro/morseLink">
+          <span class="ico" data-letter="M"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2314161b%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%2362f56a%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M15%2025h.1M27%2025h22M15%2040h10M37%2040h.1M49%2040h.1%22%20fill%3D%22none%22%20stroke%3D%22%2362f56a%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" alt="" onerror="this.remove()"></span>
+          <span class="name">MorseLink</span>
+        </a>
+      </li>
+      <li class="up" data-date="2026-12-04" style="--s:64px">
+        <a href="https://okara-dev.github.io/web/micro/notenpilot">
+          <span class="ico" data-letter="N"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2314161b%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%233ad8ff%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M14%2048l18-33%2018%2033-18-9zM32%2015v24%22%20fill%3D%22none%22%20stroke%3D%22%233ad8ff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" alt="" onerror="this.remove()"></span>
+          <span class="name">Notenpilot</span>
+        </a>
+      </li>
+      <li class="down" data-date="2026-12-05" style="--s:56px">
+        <a href="https://okara-dev.github.io/web/micro/cake">
+          <span class="ico" data-letter="C"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2314161b%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23ff8fc7%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M16%2050V34h32v16zM16%2040q8%208%2016%200t16%200M32%2034V24M32%2014v3%22%20fill%3D%22none%22%20stroke%3D%22%23ff8fc7%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" alt="" onerror="this.remove()"></span>
+          <span class="name">Cake</span>
+        </a>
+      </li>
+      <li class="up" data-date="2026-12-20" style="--s:132px">
+        <a href="https://okara-dev.github.io/web/micro/vault">
+          <span class="ico" data-letter="V"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2314161b%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%234fd1c5%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M32%2011l19%208v13c0%2011-8%2018-19%2022-11-4-19-11-19-22V19zM32%2028v11M32%2027h.1%22%20fill%3D%22none%22%20stroke%3D%22%234fd1c5%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" alt="" onerror="this.remove()"></span>
+          <span class="name">Vault</span>
+        </a>
+      </li>
+      <li class="mark today"><span>Heute</span></li>
+    </ol>
+  </main>
+  <footer>okara.dev · © 2026</footer>
+  <script>
+  // Liest die Projekte aus dem GitHub-Repository und baut den Zeitstrahl neu auf.
+  // Ein Projekt = Ordner in micro/ mit index.html. Klappt das Laden nicht, bleibt die Liste oben stehen.
+  (async () => {
+    const API = 'https://api.github.com/repos/okara-dev/web';
+    const SITE = 'https://okara-dev.github.io/web/micro/';
+    // Nur nötig, wenn der Anzeigename vom Ordnernamen abweichen soll
+    const NAMES = { gluecksrad:'Glücksrad', 'pfand-o-mat':'Pfand-O-Mat', qry:'QRY', timelock:'TimeLock', morseLink:'MorseLink' };
+
+    const store = {
+      get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+      set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+    };
+    const getJson = async url => {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error('GitHub ' + r.status);
+      return r.json();
+    };
+
+    // Dateiliste, 10 Minuten zwischengespeichert (GitHub erlaubt nur 60 Anfragen pro Stunde)
+    let cache = store.get('hub-tree');
+    if (!cache || Date.now() - cache.time > 600000) {
+      try {
+        const data = await getJson(API + '/git/trees/HEAD?recursive=1');
+        cache = { time: Date.now(), paths: data.tree.map(f => f.path) };
+        store.set('hub-tree', cache);
+      } catch (e) { console.warn(e); }
+    }
+    if (!cache) return;
+
+    const ol = document.querySelector('ol');
+    const today = ol.querySelector('.today');
+    // Bereits eingetragene Daten übernehmen
+    const known = {};
+    ol.querySelectorAll('li:not(.mark)').forEach(li => {
+      known[li.querySelector('a').href.split('/').pop()] = { date: li.dataset.date, icon: li.querySelector('img')?.getAttribute('src') };
+    });
+
+    const folders = cache.paths
+      .map(f => f.match(/^micro\/([^/]+)\/index\.html$/))
+      .filter(Boolean).map(m => m[1]);
+    if (!folders.length) return;
+
+    const projects = await Promise.all(folders.map(async id => {
+      let date = known[id]?.date || store.get('hub-date-' + id);
+      if (!date) {
+        try { // neues Projekt: Datum des ersten Commits
+          const commits = await getJson(API + '/commits?per_page=100&path=micro/' + encodeURIComponent(id));
+          date = commits.at(-1).commit.committer.date.slice(0, 10);
+          store.set('hub-date-' + id, date);
+        } catch (e) { console.warn(e); }
+      }
+      const icon = cache.paths.find(f => f.startsWith('micro/' + id + '/') && f.endsWith('/favicon.svg'));
+      const name = NAMES[id] || id.split(/[-_]/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+      return { id, name, date, icon: known[id]?.icon || (icon && SITE + icon.slice('micro/'.length)) };
+    }));
+    projects.sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || a.name.localeCompare(b.name));
+
+    const stems = { up: [44, 132, 64, 148], down: [56, 144, 76, 150] };
+    const el = (tag, props) => Object.assign(document.createElement(tag), props);
+    ol.querySelectorAll('li:not(.mark)').forEach(li => li.remove());
+    projects.forEach((p, i) => {
+      const side = i % 2 ? 'down' : 'up';
+      const li = el('li', { className: side });
+      li.style.setProperty('--s', stems[side][Math.floor(i / 2) % 4] + 'px');
+      const a = el('a', { href: SITE + p.id });
+      const ico = el('span', { className: 'ico' });
+      ico.dataset.letter = p.name.charAt(0);
+      if (p.icon) {
+        const img = el('img', { src: p.icon, alt: '' });
+        img.onerror = () => img.remove();
+        ico.append(img);
+      }
+      a.append(ico, el('span', { className: 'name', textContent: p.name }));
+      li.append(a);
+      ol.insertBefore(li, today);
+    });
+    ol.style.setProperty('--n', projects.length);
+    document.getElementById('count').textContent = projects.length + ' Projekte online';
+  })();
+  </script>
+</body>
+</html>
